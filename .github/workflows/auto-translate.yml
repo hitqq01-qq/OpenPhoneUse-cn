@@ -10,58 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install translator
-        run: pip install deep-translator
-      - name: Create script
-        run: |
-          cat << 'SCRIPT_END' > translate.py
-          import os, re
-          from deep_translator import GoogleTranslator
-
-          translator = GoogleTranslator(source="en", target="zh-TW")
-          cache = {}
-
-          def translate_text(en_text):
-              if not en_text.strip():
-                  return en_text
-              if en_text in cache:
-                  return cache[en_text]
-              try:
-                  placeholders = re.findall(r"(%[0-9]*\$?[sdf]|\$\{?[a-zA-Z0-9_]+\}?|\\n)", en_text)
-                  temp = en_text
-                  for i, p in enumerate(placeholders):
-                      temp = temp.replace(p, f"__PH{i}__", 1)
-                  res = translator.translate(temp)
-                  for i, p in enumerate(placeholders):
-                      res = res.replace(f"__PH{i}__", p)
-                  res = res.replace('"', '\\"')
-                  cache[en_text] = res
-                  return res
-              except Exception:
-                  return en_text
-
-          pattern = re.compile(r'tr\(\s*(?:en\s*=\s*)?"((?:\\.|[^"\\])*)"\s*,\s*(?:ko\s*=\s*)?"((?:\\.|[^"\\])*)"\s*\)', re.DOTALL)
-          count = 0
-
-          for root, _, files in os.walk("app/src/main"):
-              for file in files:
-                  if file.endswith(".kt"):
-                      path = os.path.join(root, file)
-                      with open(path, "r", encoding="utf-8") as f:
-                          content = f.read()
-                      def repl(m):
-                          nonlocal count
-                          count += 1
-                          en = m.group(1)
-                          zh = translate_text(en)
-                          return f'tr("{en}", "{zh}")'
-                      new_content = pattern.sub(repl, content)
-                      if new_content != content:
-                          with open(path, "w", encoding="utf-8") as f:
-                              f.write(new_content)
-          print(f"Total translated strings: {count}")
-          SCRIPT_END
-      - name: Run script
-        run: python3 translate.py && rm translate.py
+        run: pip install --break-system-packages deep-translator
+      - name: Run batch translation
+        run: python3 -c 'import os, re; from deep_translator import GoogleTranslator; t = GoogleTranslator(source="en", target="zh-TW"); cache = {}; p = re.compile(r"tr\(\s*(?:en\s*=\s*)?\"((?:\\.|[^\"\\])*)\"\s*,\s*(?:ko\s*=\s*)?\"((?:\\.|[^\"\\])*)\"\s*\)", re.DOTALL); tr_fn = lambda s: cache.setdefault(s, t.translate(s).replace("\"", "\\\"") if s.strip() else s); [open(os.path.join(r, f), "w", encoding="utf-8").write(p.sub(lambda m: f"tr(\"{m.group(1)}\", \"{tr_fn(m.group(1))}\")", open(os.path.join(r, f), "r", encoding="utf-8").read())) for r, _, fs in os.walk("app/src/main") for f in fs if f.endswith(".kt")]'
       - name: Commit and Push translations
         run: |
           git config user.name "github-actions[bot]"
