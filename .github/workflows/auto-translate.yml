@@ -9,16 +9,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
       - name: Install translator
         run: pip install deep-translator
-      - name: Run batch translation
+      - name: Create script
         run: |
-          python3 - << 'EOF'
+          cat << 'SCRIPT_END' > translate.py
           import os, re
           from deep_translator import GoogleTranslator
 
@@ -64,7 +59,9 @@ jobs:
                           with open(path, "w", encoding="utf-8") as f:
                               f.write(new_content)
           print(f"Total translated strings: {count}")
-          EOF
+          SCRIPT_END
+      - name: Run script
+        run: python3 translate.py && rm translate.py
       - name: Commit and Push translations
         run: |
           git config user.name "github-actions[bot]"
