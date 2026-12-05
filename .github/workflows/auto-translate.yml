@@ -1,0 +1,69 @@
+name: Auto Translate to Traditional Chinese
+on:
+  workflow_dispatch:
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Install translator
+        run: pip install deep-translator
+      - name: Run batch translation
+        run: |
+          python3 -c '
+          import os, re
+          from deep_translator import GoogleTranslator
+
+          translator = GoogleTranslator(source="en", target="zh-TW")
+          cache = {}
+
+          def translate_text(en_text):
+              if en_text in cache:
+                  return cache[en_text]
+              try:
+                  # 保護格式化符號如 %s, %d, $name
+                  placeholders = re.findall(r"(%[0-9]*\$?[sdf]|\$\{?[a-zA-Z0-9_]+\}?)", en_text)
+                  temp = en_text
+                  for i, p in enumerate(placeholders):
+                      temp = temp.replace(p, f"__PH{i}__", 1)
+                  res = translator.translate(temp)
+                  for i, p in enumerate(placeholders):
+                      res = res.replace(f"__PH{i}__", p)
+                  res = res.replace("\"", "\\\"").replace("\n", "\\n")
+                  cache[en_text] = res
+                  return res
+              except Exception:
+                  return en_text
+
+          pattern = re.compile(r"tr\(\s*\"((?:\\.|[^\"\\])*)\"\s*,\s*\"((?:\\.|[^\"\\])*)\"\s*\)")
+
+          for root, _, files in os.walk("app/src/main"):
+              for file in files:
+                  if file.endswith(".kt"):
+                      path = os.path.join(root, file)
+                      with open(path, "r", encoding="utf-8") as f:
+                          content = f.read()
+                      def repl(m):
+                          en = m.group(1)
+                          zh = translate_text(en)
+                          return f"tr(\"{en}\", \"{zh}\")"
+                      new_content = pattern.sub(repl, content)
+                      if new_content != content:
+                          with open(path, "w", encoding="utf-8") as f:
+                              f.write(new_content)
+          '
+      - name: Commit and Push translations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add app/src/main
+          git commit -m "Auto-translate UI to Traditional Chinese" || exit 0
+          git push
