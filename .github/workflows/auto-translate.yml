@@ -18,7 +18,7 @@ jobs:
         run: pip install deep-translator
       - name: Run batch translation
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import os, re
           from deep_translator import GoogleTranslator
 
@@ -26,24 +26,26 @@ jobs:
           cache = {}
 
           def translate_text(en_text):
+              if not en_text.strip():
+                  return en_text
               if en_text in cache:
                   return cache[en_text]
               try:
-                  # 保護格式化符號如 %s, %d, $name
-                  placeholders = re.findall(r"(%[0-9]*\$?[sdf]|\$\{?[a-zA-Z0-9_]+\}?)", en_text)
+                  placeholders = re.findall(r"(%[0-9]*\$?[sdf]|\$\{?[a-zA-Z0-9_]+\}?|\\n)", en_text)
                   temp = en_text
                   for i, p in enumerate(placeholders):
                       temp = temp.replace(p, f"__PH{i}__", 1)
                   res = translator.translate(temp)
                   for i, p in enumerate(placeholders):
                       res = res.replace(f"__PH{i}__", p)
-                  res = res.replace("\"", "\\\"").replace("\n", "\\n")
+                  res = res.replace('"', '\\"')
                   cache[en_text] = res
                   return res
               except Exception:
                   return en_text
 
-          pattern = re.compile(r"tr\(\s*\"((?:\\.|[^\"\\])*)\"\s*,\s*\"((?:\\.|[^\"\\])*)\"\s*\)")
+          pattern = re.compile(r'tr\(\s*(?:en\s*=\s*)?"((?:\\.|[^"\\])*)"\s*,\s*(?:ko\s*=\s*)?"((?:\\.|[^"\\])*)"\s*\)', re.DOTALL)
+          count = 0
 
           for root, _, files in os.walk("app/src/main"):
               for file in files:
@@ -52,14 +54,17 @@ jobs:
                       with open(path, "r", encoding="utf-8") as f:
                           content = f.read()
                       def repl(m):
+                          nonlocal count
+                          count += 1
                           en = m.group(1)
                           zh = translate_text(en)
-                          return f"tr(\"{en}\", \"{zh}\")"
+                          return f'tr("{en}", "{zh}")'
                       new_content = pattern.sub(repl, content)
                       if new_content != content:
                           with open(path, "w", encoding="utf-8") as f:
                               f.write(new_content)
-          '
+          print(f"Total translated strings: {count}")
+          EOF
       - name: Commit and Push translations
         run: |
           git config user.name "github-actions[bot]"
