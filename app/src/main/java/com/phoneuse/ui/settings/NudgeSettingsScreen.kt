@@ -109,8 +109,8 @@ fun NudgeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             Modifier.fillMaxWidth().height(56.dp).padding(start = 6.dp, end = 6.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconBtn(PuIcons.Back, tr("Back", "뒤로"), onBack)
-            Text(tr("Proactive help", "알아서 챙기기"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
+            IconBtn(PuIcons.Back, tr("Back", "Back"), onBack)
+            Text(tr("Proactive help", "Proactive help"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
             Spacer(Modifier.width(44.dp))
         }
         Column(
@@ -122,9 +122,9 @@ fun NudgeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         ) {
             Text(
                 buildAnnotatedString {
-                    append(tr("I tell you before you have to ask. This week I looked after ", "물어보기 전에 먼저 알려줘요. 이번 주 "))
+                    append(tr("I tell you before you have to ask. This week I looked after ", "I tell you before you have to ask. This week I looked after "))
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = c.text)) { append("$week") }
-                    append(tr(" things, and I'll cut back on what you keep skipping.", "번 챙겼고, 계속 넘긴 건 알아서 줄여요."))
+                    append(tr(" things, and I'll cut back on what you keep skipping.", " things, and I'll cut back on what you keep skipping."))
                 },
                 Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp),
                 fontSize = 13.sp,
@@ -156,24 +156,24 @@ fun NudgeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     ) { on -> changed { system.prefs.setEnabled(kind, on) } }
                 }
             }
-            Text(tr("Do not disturb", "방해하지 않기"), Modifier.padding(start = 4.dp, top = 6.dp), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textSub)
+            Text(tr("Do not disturb", "Do not disturb"), Modifier.padding(start = 4.dp, top = 6.dp), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.textSub)
             Group {
-                ValueLine(tr("Quiet hours", "조용한 시간"), quietLabel(quiet), first = true) { dialog = NudgeDialog.QUIET }
-                ValueLine(tr("Daily maximum", "하루 최대"), tr("${settings.maxPerDay}", "${settings.maxPerDay}개")) { dialog = NudgeDialog.MAX }
+                ValueLine(tr("Quiet hours", "Quiet hours"), quietLabel(quiet), first = true) { dialog = NudgeDialog.QUIET }
+                ValueLine(tr("Daily maximum", "Daily maximum"), tr("${settings.maxPerDay}", "${settings.maxPerDay}")) { dialog = NudgeDialog.MAX }
             }
         }
     }
 
     when (dialog) {
         NudgeDialog.BRIEFING -> Choices(
-            tr("Morning briefing time", "아침 브리핑 시간"),
+            tr("Morning briefing time", "Morning briefing time"),
             BRIEFING_TIMES.map { NudgeTimes.format(it) },
             BRIEFING_TIMES.indexOf(settings.briefingAt),
             onDismiss = { dialog = null },
         ) { i -> changed { system.prefs.setBriefingAt(BRIEFING_TIMES[i]) } }
         // The same choices as settings "방해하지 않는 시간", and the same setting.
         NudgeDialog.QUIET -> Choices(
-            tr("Quiet hours", "조용한 시간"),
+            tr("Quiet hours", "Quiet hours"),
             QUIET_OPTIONS.map { quietLabel(it) },
             QUIET_OPTIONS.indexOf(quiet),
             onDismiss = { dialog = null },
@@ -184,8 +184,8 @@ fun NudgeSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         }
         NudgeDialog.MAX -> Choices(
-            tr("Daily maximum", "하루 최대"),
-            DAILY_MAX.map { tr("$it", "${it}개") },
+            tr("Daily maximum", "Daily maximum"),
+            DAILY_MAX.map { tr("$it", "$it") },
             DAILY_MAX.indexOf(settings.maxPerDay),
             onDismiss = { dialog = null },
         ) { i -> changed { system.prefs.setMaxPerDay(DAILY_MAX[i]) } }
@@ -199,17 +199,17 @@ private fun LocationHint(onOpen: () -> Unit, onClose: () -> Unit) {
     val c = pu
     Group {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
-            Text(tr("Location must be set to Allow all the time", "위치를 '항상 허용'해야 해요"), fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
+            Text(tr("Location must be set to Allow all the time", "Location must be set to Allow all the time"), fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
             Text(
-                tr("Leave-time alerts and the briefing's weather use your location when the app isn't open. It isn't allowed right now, so those two stay quiet.", "출발 알림과 아침 브리핑의 날씨는 앱을 안 쓸 때 위치를 봐요. 지금은 허용되지 않아 이 두 가지는 조용히 빠져요."),
+                tr("Leave-time alerts and the briefing's weather use your location when the app isn't open. It isn't allowed right now, so those two stay quiet.", "Leave-time alerts and the briefing's weather use your location when the app isn't open. It isn't allowed right now, so those two stay quiet."),
                 Modifier.padding(top = 2.dp),
                 fontSize = 12.sp,
                 lineHeight = 17.sp,
                 color = c.textSub,
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onClose) { Text(tr("Close", "닫기"), color = c.textSub) }
-                TextButton(onClick = onOpen) { Text(tr("Permission settings", "권한 설정"), color = c.text, fontWeight = FontWeight.SemiBold) }
+                TextButton(onClick = onClose) { Text(tr("Close", "Close"), color = c.textSub) }
+                TextButton(onClick = onOpen) { Text(tr("Permission settings", "Permission settings"), color = c.text, fontWeight = FontWeight.SemiBold) }
             }
         }
     }
@@ -246,7 +246,7 @@ private fun KindRow(
         Column(
             Modifier
                 .weight(1f)
-                .then(if (time != null) Modifier.clickable(role = Role.Button, onClickLabel = tr("Change time", "시간 바꾸기"), onClick = onTime) else Modifier),
+                .then(if (time != null) Modifier.clickable(role = Role.Button, onClickLabel = tr("Change time", "Change time"), onClick = onTime) else Modifier),
         ) {
             Text(kind.label, fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
             Text(
@@ -260,7 +260,7 @@ private fun KindRow(
                 color = c.textSub,
             )
         }
-        PuSwitch(checked, onChange, "${kind.label} ${if (checked) tr("on", "켜짐") else tr("off", "꺼짐")}")
+        PuSwitch(checked, onChange, "${kind.label} ${if (checked) tr("on", "on") else tr("off", "off")}")
     }
 }
 
@@ -307,6 +307,6 @@ private fun Choices(title: String, options: List<String>, selected: Int, onDismi
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Close", "닫기"), color = c.text) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("Close", "Close"), color = c.text) } },
     )
 }

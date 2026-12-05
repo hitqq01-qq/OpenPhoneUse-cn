@@ -72,7 +72,7 @@ fun SendCircle(onClick: () -> Unit, enabled: Boolean, modifier: Modifier = Modif
             .clip(CircleShape)
             .background(if (enabled) pu.primary else pu.primary.copy(alpha = 0.3f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = tr("Send", "보내기") },
+            .semantics { contentDescription = tr("Send", "Send") },
         contentAlignment = Alignment.Center,
     ) {
         Icon(PuIcons.Send, null, tint = if (enabled) pu.onPrimary else pu.onPrimary.copy(alpha = 0.8f), modifier = Modifier.size(if (size < 44.dp) 18.dp else 20.dp))
@@ -88,7 +88,7 @@ fun StopCircle(onClick: () -> Unit, modifier: Modifier = Modifier) {
             .clip(CircleShape)
             .background(pu.primary)
             .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = tr("Stop", "중단") },
+            .semantics { contentDescription = tr("Stop", "Stop") },
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.size(14.dp).clip(RoundedCornerShape(3.dp)).background(pu.onPrimary))
@@ -175,7 +175,7 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
 @Composable
 fun FastTag(modifier: Modifier = Modifier) {
     Text(
-        tr("Fast", "빠름"),
+        tr("Fast", "Fast"),
         modifier = modifier
             .clip(RoundedCornerShape(6.dp))
             .background(pu.accentSoft)

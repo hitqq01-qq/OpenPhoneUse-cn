@@ -51,7 +51,7 @@ data class NudgeAction(
     companion object {
         fun prompt(label: String, text: String) = NudgeAction(label, prompt = text)
 
-        fun later() = NudgeAction(tr("Later", "나중에"))
+        fun later() = NudgeAction(tr("Later", "Later"))
     }
 }
 

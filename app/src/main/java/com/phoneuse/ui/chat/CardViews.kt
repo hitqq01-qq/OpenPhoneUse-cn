@@ -140,7 +140,7 @@ fun ChatCardView(card: ChatCard, onAnswer: (Long, String) -> Unit, modifier: Mod
                 ConfirmDetails(copy)
                 copy.note?.let { Text(it, fontSize = 12.5.sp, lineHeight = 18.sp, color = c.textSub) }
                 ButtonPair {
-                    PuButton(tr("Deny", "거부"), { onAnswer(card.id, ChatUserGate.CONFIRM_NO) }, Modifier.weight(1f), ButtonKind.OUTLINE)
+                    PuButton(tr("Deny", "Deny"), { onAnswer(card.id, ChatUserGate.CONFIRM_NO) }, Modifier.weight(1f), ButtonKind.OUTLINE)
                     PuButton(
                         copy.allowLabel,
                         { onAnswer(card.id, ChatUserGate.CONFIRM_YES) },
@@ -153,17 +153,17 @@ fun ChatCardView(card: ChatCard, onAnswer: (Long, String) -> Unit, modifier: Mod
         is ChatCard.Ask -> CardShell(modifier) {
             CardHeader(PuIcons.Question, c.accentText, c.accentSoft, null, card.question)
             OptionButtons(card.options) { onAnswer(card.id, it) }
-            Text(tr("You can also type another answer below", "다른 답은 아래 입력창에 써도 돼요"), fontSize = 12.5.sp, color = c.textSub)
+            Text(tr("You can also type another answer below", "You can also type another answer below"), fontSize = 12.5.sp, color = c.textSub)
         }
         is ChatCard.HandOff -> CardShell(modifier) {
-            CardHeader(PuIcons.Lock, c.secure, c.secureSoft, tr("Please enter it yourself", "직접 입력해 주세요"), card.reason)
+            CardHeader(PuIcons.Lock, c.secure, c.secureSoft, tr("Please enter it yourself", "Please enter it yourself"), card.reason)
             Text(
-                tr("Tap Done when you finish and I'll continue.", "다 하고 완료를 누르면 이어서 할게요."),
+                tr("Tap Done when you finish and I'll continue.", "Tap Done when you finish and I'll continue."),
                 fontSize = 13.5.sp,
                 lineHeight = 21.sp,
                 color = c.text2,
             )
-            PuButton(tr("Done, continue", "완료, 이어서 해줘"), { onAnswer(card.id, ChatUserGate.HAND_OFF_DONE) }, Modifier.fillMaxWidth())
+            PuButton(tr("Done, continue", "Done, continue"), { onAnswer(card.id, ChatUserGate.HAND_OFF_DONE) }, Modifier.fillMaxWidth())
         }
     }
 }

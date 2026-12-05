@@ -55,9 +55,9 @@ class PlaceResolver(private val places: PlaceSearch?, private val memories: Memo
 
         /** The stored [ResolvedPlace.from] value (an identifier) as text for the screen; anything else passes through. */
         fun label(from: String?): String? = when (from) {
-            FROM_MEMORY -> tr("From your memories", "기억에서")
-            FROM_SEARCH -> tr("Map search", "지도 검색")
-            FROM_USER, "Set by you" -> tr("Set by you", "직접 지정")
+            FROM_MEMORY -> tr("From your memories", "From your memories")
+            FROM_SEARCH -> tr("Map search", "Map search")
+            FROM_USER, "Set by you" -> tr("Set by you", "Set by you")
             else -> from
         }
         private val COORDS = Regex("""(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})""")

@@ -109,7 +109,7 @@ data class PlanTokens(
 data class PlanRegistration(val clientId: String, val subject: String? = null, val email: String? = null) {
     /** What the account picker shows; emails can repeat across registrations, so those get a piece of the id. */
     fun label(all: List<PlanRegistration>): String {
-        val name = email ?: tr("ChatGPT account", "ChatGPT 계정")
+        val name = email ?: tr("ChatGPT account", "ChatGPT account")
         return if (all.count { it.email == email } > 1) "$name · ${clientId.takeLast(6)}" else name
     }
 }
@@ -211,18 +211,18 @@ class PlanTokenClient(
                 "code_verifier" to verifier, "redirect_uri" to redirectUri, "resource" to PlanConfig.RESOURCE,
             )
         }
-        val idToken = res.str("id_token") ?: throw AuthException(tr("The sign-in response has no id_token", "로그인 응답에 id_token이 없어요"))
+        val idToken = res.str("id_token") ?: throw AuthException(tr("The sign-in response has no id_token", "The sign-in response has no id_token"))
         val claims = checkIdToken(idToken, clientId, nonce)
         val scopes = res.str("scope")?.split(' ')?.filter { it.isNotBlank() }.orEmpty()
         // Only a grant with offline_access brings one; a sign-in without the plan is still retained, as disabled.
         val refreshToken = res.str("refresh_token")
         if (refreshToken == null && ("offline_access" in scopes || PlanConfig.PLAN_SCOPE in scopes)) {
-            throw AuthException(tr("The sign-in response has no refresh_token", "로그인 응답에 refresh_token이 없어요"))
+            throw AuthException(tr("The sign-in response has no refresh_token", "The sign-in response has no refresh_token"))
         }
         return PlanTokens(
             clientId = clientId,
             idToken = idToken,
-            accessToken = res.str("access_token") ?: throw AuthException(tr("The sign-in response has no access_token", "로그인 응답에 access_token이 없어요")),
+            accessToken = res.str("access_token") ?: throw AuthException(tr("The sign-in response has no access_token", "The sign-in response has no access_token")),
             refreshToken = refreshToken.orEmpty(),
             expiresAt = now() + (res.long("expires_in") ?: DEFAULT_LIFETIME_S),
             scopes = scopes,
@@ -238,7 +238,7 @@ class PlanTokenClient(
             "refresh_token" to current.refreshToken, "resource" to PlanConfig.RESOURCE,
         )
         return current.copy(
-            accessToken = res.str("access_token") ?: throw AuthException(tr("The refresh response has no access_token", "갱신 응답에 access_token이 없어요")),
+            accessToken = res.str("access_token") ?: throw AuthException(tr("The refresh response has no access_token", "The refresh response has no access_token")),
             refreshToken = res.str("refresh_token") ?: current.refreshToken,
             idToken = res.str("id_token") ?: current.idToken,
             expiresAt = now() + (res.long("expires_in") ?: DEFAULT_LIFETIME_S),
@@ -283,7 +283,7 @@ class PlanTokenClient(
     private suspend fun checkIdToken(idToken: String, clientId: String, nonce: String): JsonObject {
         // The keys are read at each sign-in, so a rotated one is always known.
         if (!JwtSignature.verifies(idToken, throughNetworkTrouble { fetch(http, get(jwksUrl)) })) throw AuthException(ID_TOKEN_REFUSED)
-        val c = JwtClaims.claims(idToken) ?: throw AuthException(tr("Couldn't read the sign-in token", "로그인 토큰을 읽을 수 없어요"))
+        val c = JwtClaims.claims(idToken) ?: throw AuthException(tr("Couldn't read the sign-in token", "Couldn't read the sign-in token"))
         val aud = c["aud"]
         val audOk = (aud as? JsonPrimitive)?.contentOrNull == clientId || (aud as? JsonArray)?.any { (it as? JsonPrimitive)?.contentOrNull == clientId } == true
         val exp = (c["exp"] as? JsonPrimitive)?.longOrNull
@@ -325,14 +325,14 @@ class PlanTokenClient(
                 try {
                     json.parseToJsonElement(text).jsonObject
                 } catch (e: Exception) {
-                    throw AuthException(tr("Couldn't read the sign-in server response", "로그인 서버 응답을 읽을 수 없어요"), r.code)
+                    throw AuthException(tr("Couldn't read the sign-in server response", "Couldn't read the sign-in server response"), r.code)
                 }
             }
         } catch (e: IOException) {
             // Its kind only (UnknownHostException, SocketTimeoutException...), never its message: enough to tell a
             // blocked network from a missing one in a report, and nothing of the request can leak through it.
             val kind = e.javaClass.simpleName.ifEmpty { "IOException" }
-            throw AuthException(tr("Couldn't reach the sign-in server because of a network error ($kind)", "네트워크 오류로 로그인 서버에 연결할 수 없어요 ($kind)"), network = true)
+            throw AuthException(tr("Couldn't reach the sign-in server because of a network error ($kind)", "Couldn't reach the sign-in server because of a network error ($kind)"), network = true)
         }
     }
 
@@ -350,7 +350,7 @@ class PlanTokenClient(
         const val DEFAULT_LIFETIME_S = 3600L
         const val CLOCK_SKEW_S = 300L
         const val REVOKE_TIMEOUT_S = 8L
-        val ID_TOKEN_REFUSED get() = tr("The sign-in token didn't check out. Please try again", "로그인 토큰을 확인하지 못했어요. 다시 시도해 주세요")
+        val ID_TOKEN_REFUSED get() = tr("The sign-in token didn't check out. Please try again", "The sign-in token didn't check out. Please try again")
     }
 }
 
@@ -375,7 +375,7 @@ class PlanAuth(
 ) : ModelAuth {
     override val baseUrl = PlanConfig.BASE_URL
     override val planUsage = true
-    override val unauthorizedMessage = tr("Your ChatGPT sign-in expired. Please sign in again", "ChatGPT 로그인이 만료됐어요. 다시 로그인해 주세요")
+    override val unauthorizedMessage = tr("Your ChatGPT sign-in expired. Please sign in again", "Your ChatGPT sign-in expired. Please sign in again")
 
     /** Noted even if the caller was just stopped, and never in place of the failure it comes with. */
     override suspend fun onUsageLimit() {
@@ -509,7 +509,7 @@ class PlanLogin(
         if (returning) {
             LoopbackServer(0).also { it.open() }
         } else {
-            throw AuthException(tr("The first sign-in needs port $port, and another app may be using it. Close that app and try again", "첫 로그인에는 포트 $port 이(가) 필요한데 다른 앱이 쓰고 있는 것 같아요. 그 앱을 닫고 다시 시도해 주세요"))
+            throw AuthException(tr("The first sign-in needs port $port, and another app may be using it. Close that app and try again", "The first sign-in needs port $port, and another app may be using it. Close that app and try again"))
         }
     }
 
@@ -527,8 +527,8 @@ class PlanLogin(
             val params = callback.await()
             val issued = params["client_id"]?.takeIf { it.isNotBlank() && it != PlanConfig.DYNAMIC_CLIENT }
             val clientId = when {
-                saved == null -> issued ?: throw AuthException(tr("The app registration didn't finish. Please try again", "앱 등록이 끝나지 않았어요. 다시 시도해 주세요"))
-                issued != null && issued != saved -> throw AuthException(tr("The sign-in came back for another app registration", "다른 앱 등록으로 로그인 응답이 왔어요"))
+                saved == null -> issued ?: throw AuthException(tr("The app registration didn't finish. Please try again", "The app registration didn't finish. Please try again"))
+                issued != null && issued != saved -> throw AuthException(tr("The sign-in came back for another app registration", "The sign-in came back for another app registration"))
                 else -> saved
             }
             // Kept at once: a code that fails later must not cost a second registration.
@@ -537,7 +537,7 @@ class PlanLogin(
             if (expectedSubject != null && t.subject != expectedSubject) {
                 // A client registered just now is that other account's own: it stays, known by who it is.
                 if (saved == null) store.saveRegistration(PlanRegistration(clientId, t.subject, t.email))
-                throw AuthException(tr("That's a different ChatGPT account than the one you chose", "선택한 계정과 다른 ChatGPT 계정이에요"))
+                throw AuthException(tr("That's a different ChatGPT account than the one you chose", "That's a different ChatGPT account than the one you chose"))
             }
             withContext(NonCancellable) {
                 TOKENS_LOCK.withLock {

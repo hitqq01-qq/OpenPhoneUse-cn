@@ -52,7 +52,7 @@ class McpRegistry(
                 async {
                     try {
                         withTimeoutOrNull(timeoutMs) { toolsOf(server) } ?: run {
-                            onError(server, McpException(tr("Timed out", "시간 초과")))
+                            onError(server, McpException(tr("Timed out", "Timed out")))
                             emptyList()
                         }
                     } catch (e: CancellationException) {

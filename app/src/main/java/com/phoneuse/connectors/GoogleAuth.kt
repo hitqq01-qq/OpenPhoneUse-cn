@@ -75,7 +75,7 @@ class GoogleAuth(
         store.load()
         // A reconnect with the secret field left empty keeps the saved secret of the same client.
         val secret = clientSecret?.trim()?.takeIf { it.isNotEmpty() } ?: store.google.value?.takeIf { it.clientId == id }?.clientSecret
-        if (!GoogleOAuth.looksLikeClientId(id)) throw AuthException(tr("The client ID must end with '…apps.googleusercontent.com'", "클라이언트 ID는 ‘…apps.googleusercontent.com’으로 끝나야 해요"))
+        if (!GoogleOAuth.looksLikeClientId(id)) throw AuthException(tr("The client ID must end with '…apps.googleusercontent.com'", "The client ID must end with '…apps.googleusercontent.com'"))
         val tokens = LoopbackLogin.run(
             openBrowser,
             authorizeUrl = { redirect, challenge, state -> GoogleOAuth.authorizeUrl(id, redirect, challenge, state) },
@@ -126,13 +126,13 @@ class GoogleAuth(
     /** A valid access token, refreshed when needed; throws when not connected or the refresh was rejected. */
     suspend fun accessToken(): String {
         store.load()
-        val config = store.google.value ?: throw AuthException(tr("Google isn't connected", "Google이 연결되지 않았어요"))
-        val tokens = config.tokens ?: throw AuthException(tr("Google isn't connected", "Google이 연결되지 않았어요"))
+        val config = store.google.value ?: throw AuthException(tr("Google isn't connected", "Google isn't connected"))
+        val tokens = config.tokens ?: throw AuthException(tr("Google isn't connected", "Google isn't connected"))
         if (!tokens.expiresSoon(now())) return tokens.accessToken
         return refreshLock.withLock {
-            val current = store.google.value?.tokens ?: throw AuthException(tr("Google isn't connected", "Google이 연결되지 않았어요"))
+            val current = store.google.value?.tokens ?: throw AuthException(tr("Google isn't connected", "Google isn't connected"))
             if (!current.expiresSoon(now())) return@withLock current.accessToken
-            val refresh = current.refreshToken ?: throw AuthException(tr("The Google connection expired. Reconnect it under Connectors", "Google 연결이 만료됐어요. 커넥터에서 다시 연결해 주세요"))
+            val refresh = current.refreshToken ?: throw AuthException(tr("The Google connection expired. Reconnect it under Connectors", "The Google connection expired. Reconnect it under Connectors"))
             val fresh = try {
                 OAuthTokenEndpoint.post(
                     http,
@@ -149,7 +149,7 @@ class GoogleAuth(
             } catch (e: AuthException) {
                 if (e.status == 400 || e.status == 401) {
                     disconnect(revoke = false)
-                    throw AuthException(tr("The Google connection expired. Reconnect it under Connectors", "Google 연결이 만료됐어요. 커넥터에서 다시 연결해 주세요"))
+                    throw AuthException(tr("The Google connection expired. Reconnect it under Connectors", "The Google connection expired. Reconnect it under Connectors"))
                 }
                 throw e
             }

@@ -80,7 +80,7 @@ class AssistSender(
 
     companion object {
         const val SETTLE_MS = 300L
-        val NO_SERVICE: String get() = tr("Please turn on the accessibility service", "접근성 서비스를 켜주세요")
-        val BUSY: String get() = tr("Already running. Send again when it's done", "이미 실행 중이에요. 끝난 뒤 다시 보내 주세요")
+        val NO_SERVICE: String get() = tr("Please turn on the accessibility service", "Please turn on the accessibility service")
+        val BUSY: String get() = tr("Already running. Send again when it's done", "Already running. Send again when it's done")
     }
 }

@@ -35,9 +35,9 @@ fun submitDockText(
 
 fun RiskCategory.koreanName(): String = when (this) {
 
-    RiskCategory.MONEY -> tr("Payment", "결제")
-    RiskCategory.SECURITY -> tr("Security", "보안")
-    RiskCategory.DELETE -> tr("Delete", "삭제")
-    RiskCategory.SEND -> tr("Send", "전송")
-    RiskCategory.CHANGE -> tr("Change", "변경")
+    RiskCategory.MONEY -> tr("Payment", "Payment")
+    RiskCategory.SECURITY -> tr("Security", "Security")
+    RiskCategory.DELETE -> tr("Delete", "Delete")
+    RiskCategory.SEND -> tr("Send", "Send")
+    RiskCategory.CHANGE -> tr("Change", "Change")
 }

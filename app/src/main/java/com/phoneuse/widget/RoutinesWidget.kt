@@ -63,15 +63,15 @@ private fun Routines(rows: List<RoutineRow>) {
     val active = rows.count { it.enabled }
     WidgetRoot(padding = 12.dp) {
         Column(GlanceModifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp, bottom = 4.dp)) {
-            WidgetLabel(tr("Routines", "루틴"), if (rows.isEmpty()) null else tr("$active on", "${active}개 켜짐"))
+            WidgetLabel(tr("Routines", "Routines"), if (rows.isEmpty()) null else tr("$active on", "$active on"))
         }
         if (rows.isEmpty()) {
             Column(GlanceModifier.fillMaxWidth().defaultWeight().padding(start = 4.dp)) {
                 VSpace(4.dp)
-                Text(tr("No routines yet", "아직 루틴이 없어요"), style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 14.5.sp, fontWeight = FontWeight.Medium))
-                WidgetSub(tr("Say \"every day at 7, brief me\" to make one.", "\"매일 7시에 브리핑해줘\"처럼 말해서 만들어요."), maxLines = 2)
+                Text(tr("No routines yet", "No routines yet"), style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 14.5.sp, fontWeight = FontWeight.Medium))
+                WidgetSub(tr("Say \"every day at 7, brief me\" to make one.", "Say \"every day at 7, brief me\" to make one."), maxLines = 2)
                 Spacer(GlanceModifier.defaultWeight())
-                WidgetPill(tr("Make one", "만들기"), actionStartActivity(WidgetLinks.quickAsk(context, QuickAskMode.ASK)), icon = R.drawable.ic_widget_add, strong = true)
+                WidgetPill(tr("Make one", "Make one"), actionStartActivity(WidgetLinks.quickAsk(context, QuickAskMode.ASK)), icon = R.drawable.ic_widget_add, strong = true)
             }
         } else LazyColumn {
             items(rows, itemId = { it.id }) { row ->
@@ -103,7 +103,7 @@ private fun RoutineLine(context: Context, row: RoutineRow, wide: Boolean) {
                 maxLines = 1,
             )
             val detail = when {
-                !row.enabled -> tr("Off", "꺼짐") + " · " + row.whenText
+                !row.enabled -> tr("Off", "Off") + " · " + row.whenText
                 row.next != null && wide -> row.next + " · " + row.whenText
                 row.next != null -> row.next
                 else -> row.whenText
@@ -111,7 +111,7 @@ private fun RoutineLine(context: Context, row: RoutineRow, wide: Boolean) {
             WidgetMono(detail, GlanceTheme.colors.onSurfaceVariant, 11.5f)
         }
         HSpace(6.dp)
-        WidgetRoundButton(R.drawable.ic_widget_play, WidgetActions.runRoutine(context, row.id), tr("Run now", "지금 실행"), glyph = 16.dp)
+        WidgetRoundButton(R.drawable.ic_widget_play, WidgetActions.runRoutine(context, row.id), tr("Run now", "Run now"), glyph = 16.dp)
     }
 }
 

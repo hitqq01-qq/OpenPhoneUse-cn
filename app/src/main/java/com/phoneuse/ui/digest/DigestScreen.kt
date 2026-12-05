@@ -82,7 +82,7 @@ import java.time.ZonedDateTime
  */
 object DigestText {
     const val HOURS = 24
-    val ROUTINE_PROMPT get() = tr("Make a routine that shows my notification summary every evening at 9", "매일 저녁 9시에 알림 요약을 보여주는 루틴 만들어줘")
+    val ROUTINE_PROMPT get() = tr("Make a routine that shows my notification summary every evening at 9", "Make a routine that shows my notification summary every evening at 9")
 
     fun lead(total: Int, reply: Int): String {
         val grouped = if (total == 1) "Grouped 1 notification." else "Grouped $total notifications."
@@ -91,9 +91,9 @@ object DigestText {
     }
 
     fun replyPrompt(index: Int, at: String) =
-        tr("Write a draft reply to notification ${index + 1} ($at) under '${DigestBucket.REPLY.label()}' in the notification summary", "알림 요약의 '${DigestBucket.REPLY.label()}' ${index + 1}번 알림($at)에 보낼 답장 초안 써줘")
+        tr("Write a draft reply to notification ${index + 1} ($at) under '${DigestBucket.REPLY.label()}' in the notification summary", "Write a draft reply to notification ${index + 1} ($at) under '${DigestBucket.REPLY.label()}' in the notification summary")
 
-    fun trackPrompt(index: Int) = tr("Where is parcel ${index + 1} under '${DigestBucket.ARRIVAL.label()}' in the notification summary?", "알림 요약의 '${DigestBucket.ARRIVAL.label()}' ${index + 1}번 택배 어디쯤 왔는지 알려줘")
+    fun trackPrompt(index: Int) = tr("Where is parcel ${index + 1} under '${DigestBucket.ARRIVAL.label()}' in the notification summary?", "Where is parcel ${index + 1} under '${DigestBucket.ARRIVAL.label()}' in the notification summary?")
 
     /** "쿠팡 4 · Play 스토어 2": the rest by app, largest first, at most three. */
     fun restLine(items: List<StoredNotification>): String =
@@ -151,7 +151,7 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
     var clearDialog by remember { mutableStateOf(false) }
 
     fun prompt(text: String) {
-        if (!onPrompt(text)) Toast.makeText(context, tr("You can do this once the current task finishes", "지금 작업이 끝나면 할 수 있어요"), Toast.LENGTH_SHORT).show()
+        if (!onPrompt(text)) Toast.makeText(context, tr("You can do this once the current task finishes", "You can do this once the current task finishes"), Toast.LENGTH_SHORT).show()
     }
 
     Column(
@@ -164,8 +164,8 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
             Modifier.fillMaxWidth().height(56.dp).padding(start = 6.dp, end = 6.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconBtn(PuIcons.Back, tr("Back", "뒤로"), onBack)
-            Text(tr("Notification summary", "알림 요약"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
+            IconBtn(PuIcons.Back, tr("Back", "Back"), onBack)
+            Text(tr("Notification summary", "Notification summary"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
             Spacer(Modifier.width(44.dp))
         }
         Column(
@@ -179,7 +179,7 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
             when {
                 !access && items.isNullOrEmpty() -> AccessCard { Permissions.open(context, PermissionKey.NOTIFICATION_ACCESS) }
                 items == null -> Unit
-                items.isEmpty() -> Lead(tr("No notifications in the last ${DigestText.HOURS} hours.", "최근 ${DigestText.HOURS}시간 동안 받은 알림이 없어요."))
+                items.isEmpty() -> Lead(tr("No notifications in the last ${DigestText.HOURS} hours.", "No notifications in the last ${DigestText.HOURS} hours."))
                 else -> {
                     Lead(DigestText.lead(groups.values.sumOf { it.size }, groups[DigestBucket.REPLY]?.size ?: 0))
                     notice?.let { Text(it, Modifier.padding(horizontal = 4.dp), fontSize = 12.5.sp, color = c.textSub) }
@@ -188,7 +188,7 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
                         Group(DigestBucket.REPLY.label(), reply.size, labelColor = c.accentText) {
                             reply.take(NotificationTool.MAX_PER_GROUP).forEachIndexed { i, n ->
                                 val at = NotificationTool.clockText(n.postedAt, now)
-                                ItemRow(n.title.ifBlank { n.appLabel }, at, n.text, tr("Write reply", "답장 쓰기")) { prompt(DigestText.replyPrompt(i, at)) }
+                                ItemRow(n.title.ifBlank { n.appLabel }, at, n.text, tr("Write reply", "Write reply")) { prompt(DigestText.replyPrompt(i, at)) }
                             }
                         }
                     }
@@ -196,7 +196,7 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
                     groups[DigestBucket.ARRIVAL]?.let { arrival ->
                         Group(DigestBucket.ARRIVAL.label(), arrival.size) {
                             arrival.take(NotificationTool.MAX_PER_GROUP).forEachIndexed { i, n ->
-                                ItemRow(null, NotificationTool.clockText(n.postedAt, now), DigestText.parcelLine(n, facts[n.key]), tr("Track", "추적"), strong = true) {
+                                ItemRow(null, NotificationTool.clockText(n.postedAt, now), DigestText.parcelLine(n, facts[n.key]), tr("Track", "Track"), strong = true) {
                                     prompt(DigestText.trackPrompt(i))
                                 }
                             }
@@ -212,17 +212,17 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(tr("Want this summary\nevery evening at 9?", "매일 저녁 9시에 이렇게\n정리해 드릴까요?"), Modifier.weight(1f), fontSize = 12.5.sp, lineHeight = 19.sp, color = c.textSub)
-            PuButton(tr("Make it a routine", "루틴으로 만들기"), { prompt(DigestText.ROUTINE_PROMPT) }, height = 44.dp, radius = 12.dp, fontSize = 14)
+            Text(tr("Want this summary\nevery evening at 9?", "Want this summary\nevery evening at 9?"), Modifier.weight(1f), fontSize = 12.5.sp, lineHeight = 19.sp, color = c.textSub)
+            PuButton(tr("Make it a routine", "Make it a routine"), { prompt(DigestText.ROUTINE_PROMPT) }, height = 44.dp, radius = 12.dp, fontSize = 14)
         }
     }
 
     if (clearDialog) {
         val rest = groups[DigestBucket.OTHER].orEmpty()
         DeleteDialog(
-            title = tr("Clear the other ${rest.size} notifications?", "나머지 알림 ${rest.size}개를 지울까요?"),
-            body = tr("Clears them from the summary and the notification shade. Notifications that need a reply, money and parcels stay.", "알림 요약과 알림창에서 지워요. 답장 필요·돈·택배 알림은 그대로 둬요."),
-            confirm = tr("Clear all", "모두 지우기"),
+            title = tr("Clear the other ${rest.size} notifications?", "Clear the other ${rest.size} notifications?"),
+            body = tr("Clears them from the summary and the notification shade. Notifications that need a reply, money and parcels stay.", "Clears them from the summary and the notification shade. Notifications that need a reply, money and parcels stay."),
+            confirm = tr("Clear all", "Clear all"),
             onConfirm = {
                 clearDialog = false
                 val keys = rest.map { it.key }
@@ -231,7 +231,7 @@ fun DigestScreen(onBack: () -> Unit, onPrompt: (String) -> Boolean, resumeTick: 
                         store.remove(keys)
                         PhoneUseNotificationListener.cancel(keys)
                     } catch (e: Exception) {
-                        Toast.makeText(context, tr("Couldn't clear the notifications", "알림을 지우지 못했어요"), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, tr("Couldn't clear the notifications", "Couldn't clear the notifications"), Toast.LENGTH_SHORT).show()
                     }
                 }
             },
@@ -253,9 +253,9 @@ private fun AccessCard(onOpen: () -> Unit) {
         Modifier.fillMaxWidth().clip(shape).background(c.surface).border(1.dp, c.line, shape).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Text(tr("Notification access is needed", "알림 읽기 권한이 필요해요"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text)
-        Text(tr("Turn on OpenPhoneUse in Settings and I'll group your incoming notifications. They stay on your phone for 7 days.", "설정에서 OpenPhoneUse를 켜면 받은 알림을 묶어 보여줘요. 알림은 폰 안에만 7일 동안 둬요."), fontSize = 13.sp, color = c.textSub)
-        PuButton(tr("Allow access", "권한 허용"), onOpen, Modifier.fillMaxWidth().padding(top = 10.dp), height = 44.dp, radius = 12.dp, fontSize = 14)
+        Text(tr("Notification access is needed", "Notification access is needed"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text)
+        Text(tr("Turn on OpenPhoneUse in Settings and I'll group your incoming notifications. They stay on your phone for 7 days.", "Turn on OpenPhoneUse in Settings and I'll group your incoming notifications. They stay on your phone for 7 days."), fontSize = 13.sp, color = c.textSub)
+        PuButton(tr("Allow access", "Allow access"), onOpen, Modifier.fillMaxWidth().padding(top = 10.dp), height = 44.dp, radius = 12.dp, fontSize = 14)
     }
 }
 
@@ -384,6 +384,6 @@ private fun RestGroup(items: List<StoredNotification>, onClear: () -> Unit) {
             Text("${DigestBucket.OTHER.label()} · ${items.size}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = c.textSub)
             Text(DigestText.restLine(items), fontSize = 12.5.sp, color = c.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        PuButton(tr("Clear all", "모두 지우기"), onClear, kind = ButtonKind.OUTLINE, height = 34.dp, radius = 10.dp, fontSize = 13)
+        PuButton(tr("Clear all", "Clear all"), onClear, kind = ButtonKind.OUTLINE, height = 34.dp, radius = 10.dp, fontSize = 13)
     }
 }

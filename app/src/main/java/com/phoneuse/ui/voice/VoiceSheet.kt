@@ -77,19 +77,19 @@ fun VoiceSheet(voice: VoiceInput, autoStart: Boolean, onDismiss: () -> Unit) {
                     .background(c.surface)
                     // Taps inside the card must not reach the scrim.
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {}
-                    .semantics { paneTitle = tr("Voice input", "음성 입력") }
+                    .semantics { paneTitle = tr("Voice input", "Voice input") }
                     .padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    IconBtn(PuIcons.Close, tr("Cancel voice input", "음성 입력 취소"), onDismiss, tint = pu.textSub, iconSize = 20.dp)
+                    IconBtn(PuIcons.Close, tr("Cancel voice input", "Cancel voice input"), onDismiss, tint = pu.textSub, iconSize = 20.dp)
                 }
                 VoiceOrb(voice.state, voice::toggle, size = 76.dp)
                 VoiceCaption(
                     voice.state,
-                    idleTitle = tr("Tap to speak", "눌러서 말하기"),
-                    idleHint = tr("Say what you want me to do", "할 일을 말해 주세요"),
+                    idleTitle = tr("Tap to speak", "Tap to speak"),
+                    idleHint = tr("Say what you want me to do", "Say what you want me to do"),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                     align = TextAlign.Center,
                 )

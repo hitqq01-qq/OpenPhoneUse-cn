@@ -91,7 +91,7 @@ fun rememberMultiWindow(): Boolean {
 /** Board Unfolded / UnfoldedPhotos: the conversation's last card, large, on the right of the chat. */
 @Composable
 fun ResultPane(pane: PaneCard, onAction: (CardAction) -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier.background(pu.surface).semantics { paneTitle = tr("Result", "결과") }) {
+    Box(modifier.background(pu.surface).semantics { paneTitle = tr("Result", "Result") }) {
         Column(
             Modifier
                 .fillMaxSize()
@@ -151,7 +151,7 @@ fun FlexScreen(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (outdated) Text(tr("Previous result", "이전 결과"), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = c.textSub)
+            if (outdated) Text(tr("Previous result", "Previous result"), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = c.textSub)
             CompositionLocalProvider(
                 LocalCardStage provides CardStage.PANE,
                 LocalMovedCardButtons provides FoldLayoutPolicy.movedButtons(card),
@@ -195,7 +195,7 @@ fun FlexScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             AgentDot()
                             Spacer(Modifier.width(8.dp))
-                            Text(tr("Working", "작업 중"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text)
+                            Text(tr("Working", "Working"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text)
                         }
                         liveSteps.lastOrNull()?.let {
                             Text(
@@ -216,11 +216,11 @@ fun FlexScreen(
                     VoiceOrb(voice.state, voice::toggle)
                     VoiceCaption(
                         voice.state,
-                        idleTitle = tr("Tap to speak", "눌러서 말하기"),
-                        idleHint = tr("e.g. “Subway only, no buses”", "예: “버스 말고 지하철만”"),
+                        idleTitle = tr("Tap to speak", "Tap to speak"),
+                        idleHint = tr("e.g. “Subway only, no buses”", "e.g. “Subway only, no buses”"),
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    if (voice.state.active) IconBtn(PuIcons.Close, tr("Cancel voice input", "음성 입력 취소"), voice::cancel, tint = c.textSub)
+                    if (voice.state.active) IconBtn(PuIcons.Close, tr("Cancel voice input", "Cancel voice input"), voice::cancel, tint = c.textSub)
                 }
             }
         }
@@ -231,7 +231,7 @@ private const val FLEX_COLUMNS = 3
 
 @Composable
 private fun BigStopButton(onStop: () -> Unit) {
-    BigCircle(label = tr("Stop task", "작업 중단"), onClick = onStop) {
+    BigCircle(label = tr("Stop task", "Stop task"), onClick = onStop) {
         Box(Modifier.size(26.dp).clip(RoundedCornerShape(5.dp)).background(pu.onPrimary))
     }
 }

@@ -21,7 +21,7 @@ private val MONTH_DAY_EN = DateTimeFormatter.ofPattern("MMM d", Locale.ENGLISH)
 /** "gpt-6.1-terra" → "GPT-6.1 Terra"; ids that are not `gpt-<version>-…` are shown as they are. */
 fun modelDisplayName(id: String): String {
     // No model yet: an OpenAI-compatible server before one is picked.
-    if (id.isBlank()) return com.phoneuse.i18n.tr("Choose a model", "모델 선택")
+    if (id.isBlank()) return com.phoneuse.i18n.tr("Choose a model", "Choose a model")
     val parts = id.trim().split('-').filter { it.isNotEmpty() }
     // "claude-opus-5-5" → "Claude Opus 5.5" (version numbers follow the family name).
     if (parts.size >= 3 && parts[0].equals("claude", ignoreCase = true) && parts.drop(2).all { p -> p.all(Char::isDigit) }) {
@@ -64,7 +64,7 @@ fun homeDateLine(now: Long, zone: ZoneId): String {
 
 /** Drawer sections in order: 오늘, 어제, 지난 7일, 이전; empty sections are left out. Keeps the input order inside each. */
 fun groupConversations(list: List<Conversation>, now: Long, zone: ZoneId): List<Pair<String, List<Conversation>>> {
-    val labels = listOf(tr("Today", "오늘"), tr("Yesterday", "어제"), tr("Previous 7 days", "지난 7일"), tr("Older", "이전"))
+    val labels = listOf(tr("Today", "Today"), tr("Yesterday", "Yesterday"), tr("Previous 7 days", "Previous 7 days"), tr("Older", "Older"))
     val buckets = List(labels.size) { mutableListOf<Conversation>() }
     for (c in list) {
         val days = daysBetween(c.updatedAt, now, zone)
@@ -96,8 +96,8 @@ fun relativeDay(updatedAt: Long, now: Long, zone: ZoneId): String {
     val days = daysBetween(updatedAt, now, zone)
     return when {
         days <= 0 -> "%02d:%02d".format(t.hour, t.minute)
-        days == 1L -> tr("Yesterday", "어제")
-        days < 7 -> tr("${days}d ago", "${days}일 전")
+        days == 1L -> tr("Yesterday", "Yesterday")
+        days < 7 -> tr("${days}d ago", "${days}d ago")
         else -> monthDay(t.toLocalDate())
     }
 }

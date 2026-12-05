@@ -69,7 +69,7 @@ object WidgetActions {
             if (!verified(context, parameters, "routine:$id")) return
             RoutineSystem.get(context).runNow(id)
             withContext(Dispatchers.Main) {
-                Toast.makeText(context.applicationContext, tr("Routine started", "루틴을 실행했어요"), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context.applicationContext, tr("Routine started", "Routine started"), Toast.LENGTH_SHORT).show()
             }
         }
     }

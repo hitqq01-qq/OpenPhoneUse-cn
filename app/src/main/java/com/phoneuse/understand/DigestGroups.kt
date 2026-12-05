@@ -13,11 +13,11 @@ enum class DigestBucket(val id: String, val tone: String) {
     ;
 
     fun label(): String = when (this) {
-        REPLY -> tr("Needs a reply", "답장 필요")
-        MONEY -> tr("Money", "돈")
-        ARRIVAL -> tr("Parcels", "택배")
-        PENDING -> tr("Being sorted", "정리 중")
-        OTHER -> tr("Everything else", "나머지")
+        REPLY -> tr("Needs a reply", "Needs a reply")
+        MONEY -> tr("Money", "Money")
+        ARRIVAL -> tr("Parcels", "Parcels")
+        PENDING -> tr("Being sorted", "Being sorted")
+        OTHER -> tr("Everything else", "Everything else")
     }
 
     companion object {
@@ -64,10 +64,10 @@ object DigestGroups {
 
     /** The one line above the digest saying why it may be incomplete, most important first; null when nothing to say. */
     fun notice(analysisOn: Boolean, hasModel: Boolean, limitReached: Boolean, pending: Int): String? = when {
-        !analysisOn -> tr("Notification analysis is off", "알림 분석이 꺼져 있어요")
-        !hasModel -> tr("Connect an AI model to sort your notifications", "AI 모델을 연결하면 알림을 정리해 드려요")
-        limitReached -> tr("Today's analysis limit is reached", "오늘 분석 한도에 도달했어요")
-        pending > 0 -> tr("Sorting $pending", "${pending}개 정리 중")
+        !analysisOn -> tr("Notification analysis is off", "Notification analysis is off")
+        !hasModel -> tr("Connect an AI model to sort your notifications", "Connect an AI model to sort your notifications")
+        limitReached -> tr("Today's analysis limit is reached", "Today's analysis limit is reached")
+        pending > 0 -> tr("Sorting $pending", "Sorting $pending")
         else -> null
     }
 }

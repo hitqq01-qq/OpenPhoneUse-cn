@@ -92,7 +92,7 @@ private fun AskBar(chips: List<AskChip>) {
                 style = TextStyle(color = GlanceTheme.colors.onBackground, fontSize = 18.sp, fontWeight = FontWeight.Medium),
                 maxLines = 1,
             )
-            WidgetSub(tr("What can I do for you?", "무엇을 도와드릴까요?"))
+            WidgetSub(tr("What can I do for you?", "What can I do for you?"))
             VSpace(10.dp)
         }
         SearchBar(context, alone = false)
@@ -132,7 +132,7 @@ private fun SearchBar(context: Context, alone: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            tr("Ask me anything", "무엇이든 시켜보세요"),
+            tr("Ask me anything", "Ask me anything"),
             style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 16.sp),
             maxLines = 1,
             modifier = GlanceModifier.defaultWeight(),
@@ -141,7 +141,7 @@ private fun SearchBar(context: Context, alone: Boolean) {
         WidgetRoundButton(
             R.drawable.ic_widget_mic,
             actionStartActivity(WidgetLinks.quickAsk(context, QuickAskMode.VOICE)),
-            tr("Voice", "음성"),
+            tr("Voice", "Voice"),
             size = mic,
             glyph = 22.dp,
             strong = true,

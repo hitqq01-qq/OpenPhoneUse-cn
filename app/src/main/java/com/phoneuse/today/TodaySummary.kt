@@ -159,7 +159,7 @@ object TodaySummary {
         val since = s.coverageStart?.takeIf { it > ms(thisStart) }
         val total = thisMonth.sumOf { it.amountMinor }
         return TodayTile.Spending(
-            tr("Spending this month", "이번 달 지출"),
+            tr("Spending this month", "Spending this month"),
             total,
             currency,
             // Last month is compared only when the history covers all of it (from its 1st).

@@ -33,13 +33,13 @@ enum class VoiceError {
     /** The one-line inline message. */
     val message: String
         get() = when (this) {
-            NO_MATCH -> tr("Didn't catch that. Try again", "잘 못 들었어요. 다시 말해 주세요")
-            NETWORK -> tr("No connection for voice input", "음성 인식에 연결할 수 없어요")
-            BUSY -> tr("Voice input is busy. Try again in a moment", "음성 인식이 사용 중이에요. 잠시 후 다시 해 주세요")
-            PERMISSION -> tr("Allow the microphone to talk to me", "말하려면 마이크 권한을 허용해 주세요")
-            LANGUAGE -> tr("This language isn't available for voice input", "이 언어는 음성 인식을 쓸 수 없어요")
-            AUDIO -> tr("Couldn't use the microphone", "마이크를 쓸 수 없어요")
-            UNAVAILABLE -> tr("Voice input isn't available on this device", "이 기기에서 음성 입력을 쓸 수 없어요")
+            NO_MATCH -> tr("Didn't catch that. Try again", "Didn't catch that. Try again")
+            NETWORK -> tr("No connection for voice input", "No connection for voice input")
+            BUSY -> tr("Voice input is busy. Try again in a moment", "Voice input is busy. Try again in a moment")
+            PERMISSION -> tr("Allow the microphone to talk to me", "Allow the microphone to talk to me")
+            LANGUAGE -> tr("This language isn't available for voice input", "This language isn't available for voice input")
+            AUDIO -> tr("Couldn't use the microphone", "Couldn't use the microphone")
+            UNAVAILABLE -> tr("Voice input isn't available on this device", "Voice input isn't available on this device")
         }
 }
 

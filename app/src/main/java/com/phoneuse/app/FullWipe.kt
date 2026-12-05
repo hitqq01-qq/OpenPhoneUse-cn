@@ -31,14 +31,14 @@ object FullWipe {
         val app = context.applicationContext
         runParts(
             listOf(
-                tr("Chats", "대화") to {
+                tr("Chats", "Chats") to {
                     ReadAloud.stop()
                     for (c in AppGraph.chats.conversations().first()) AppGraph.chats.delete(c.id)
                 },
-                tr("Notification history", "알림 기록") to { NotificationStore.get(app).clear() },
-                tr("Proactive help", "알아서 챙기기") to { ProactiveSystem.get(app).clearNow() },
-                tr("Usage", "사용량") to { AppGraph.usage.clear() },
-                tr("Routines", "루틴") to {
+                tr("Notification history", "Notification history") to { NotificationStore.get(app).clear() },
+                tr("Proactive help", "Proactive help") to { ProactiveSystem.get(app).clearNow() },
+                tr("Usage", "Usage") to { AppGraph.usage.clear() },
+                tr("Routines", "Routines") to {
                     val routines = RoutineSystem.get(app)
                     val store = routines.store
                     for (r in store.all()) store.delete(r.id)
@@ -49,18 +49,18 @@ object FullWipe {
                     // Re-plans from the now-empty store: the next alarm is cancelled.
                     routines.changed()
                 },
-                tr("Memories", "기억") to {
+                tr("Memories", "Memories") to {
                     AppGraph.memories.deleteAll()
                     AppGraph.memories.deleteAllTips()
                 },
-                tr("About me", "나에 대해") to {
+                tr("About me", "About me") to {
                     val p = AppGraph.settings.personalization.first()
                     if (p.about.isNotEmpty()) AppGraph.settings.setPersonalization(p.copy(about = ""))
                 },
-                tr("Notifications", "알림") to { app.getSystemService(NotificationManager::class.java)?.cancelAll() },
-                tr("Temporary photos", "사진 임시 파일") to { File(app.cacheDir, "camera").deleteRecursively() },
+                tr("Notifications", "Notifications") to { app.getSystemService(NotificationManager::class.java)?.cancelAll() },
+                tr("Temporary photos", "Temporary photos") to { File(app.cacheDir, "camera").deleteRecursively() },
                 // Last, after every delete: deleted text leaves the full-text segments and the free pages.
-                tr("Storage cleanup", "저장 공간 정리") to {
+                tr("Storage cleanup", "Storage cleanup") to {
                     val db = ChatDb.get(app).writable
                     ChatDbSchema.compact.forEach(db::execSQL)
                 },
@@ -84,6 +84,6 @@ object FullWipe {
 
     /** What the toast says after [run]. */
     fun resultText(failed: List<String>): String =
-        if (failed.isEmpty()) tr("Erased all chats and memories", "모든 대화와 기억을 지웠어요")
+        if (failed.isEmpty()) tr("Erased all chats and memories", "Erased all chats and memories")
         else tr("Couldn't erase some items: ${failed.joinToString(", ")}", "일부를 지우지 못했어요: ${failed.joinToString(", ")}")
 }

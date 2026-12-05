@@ -39,7 +39,7 @@ object ConfirmGate {
             is RunTrigger.CardButton -> isOwnButton(kind, trigger.prompt)
             RunTrigger.Other -> false
         }
-        val what = if (kind == ConfirmKind.EVENT) "[${tr("Save as is", "그대로 저장")}]" else "[${tr("Make album", "앨범 만들기")}]"
+        val what = if (kind == ConfirmKind.EVENT) "[${tr("Save as is", "Save as is")}]" else "[${tr("Make album", "Make album")}]"
         return when {
             !byUser -> tr(
                 "Only the user can confirm: they tap $what on the card or say so themselves. Call again without confirmed, show the card and wait.",

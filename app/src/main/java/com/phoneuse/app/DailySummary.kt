@@ -78,12 +78,12 @@ object DailySummary {
         val now = LocalTime.now()
         val quiet = settings.quietHours.first().contains(now.hour * 60 + now.minute)
         val n = Notifier.builder(app, Notifier.Channel.DAILY_SUMMARY, quiet)
-            .setContentTitle(tr("Today's summary", "오늘 요약"))
+            .setContentTitle(tr("Today's summary", "Today's summary"))
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text.replace(" · ", "\n")))
             .setCategory(Notification.CATEGORY_STATUS)
             .setContentIntent(Notifier.open(app, Taps.dailySummary))
-            .addAction(Notification.Action.Builder(null as Icon?, tr("Notification summary", "알림 요약"), Notifier.open(app, Taps.digest)).build())
+            .addAction(Notification.Action.Builder(null as Icon?, tr("Notification summary", "Notification summary"), Notifier.open(app, Taps.digest)).build())
             .setAutoCancel(true)
             .build()
         Notifier.post(app, null, NOTIFICATION_ID, n)
@@ -102,7 +102,7 @@ object QuietChannel {
     /** [normalId] outside the quiet hours; the quiet channel (created on first use) inside them. */
     fun pick(nm: NotificationManager, quiet: Boolean, normalId: String): String {
         if (!quiet) return normalId
-        nm.createNotificationChannel(NotificationChannel(ID, tr("Quiet time", "방해하지 않는 시간"), NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel(ID, tr("Quiet time", "Quiet time"), NotificationManager.IMPORTANCE_LOW))
         return ID
     }
 }

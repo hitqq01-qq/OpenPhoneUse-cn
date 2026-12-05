@@ -336,7 +336,7 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
     /** Queues a run for when the runner is free; a run the builder is only trying out is not queued. */
     private fun defer(r: Routine, event: RoutineEvent) {
         if (r.id == 0L) {
-            post(r, tr("Busy with another task. Try again once it's done", "다른 작업 중이에요. 끝난 뒤에 다시 해 보세요"))
+            post(r, tr("Busy with another task. Try again once it's done", "Busy with another task. Try again once it's done"))
             return
         }
         store.editDeferred { q -> RoutinePlan.enqueue(q, DeferredRun(r.id, event, System.currentTimeMillis())) to Unit }
@@ -355,7 +355,7 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
                 val d = RoutinePlan.drainStep(q, now) { id -> store.get(id)?.enabled }
                 d.rest to d
             }
-            step.expired.forEach { d -> store.get(d.routineId)?.let { post(it, tr("Another task ran long, so this routine didn't run this time", "다른 작업이 길어져서 이번에는 실행하지 못했어요")) } }
+            step.expired.forEach { d -> store.get(d.routineId)?.let { post(it, tr("Another task ran long, so this routine didn't run this time", "Another task ran long, so this routine didn't run this time")) } }
             val next = step.next ?: return@withLock
             eventLock.withLock {
                 val r = store.get(next.routineId)?.takeIf { it.enabled } ?: return@withLock
@@ -392,7 +392,7 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
                     false
                 }
                 val label = a.label ?: a.packageName
-                val result = if (opened) tr("Opened $label", "$label 열었어요") else tr("Couldn't open $label", "$label 앱을 열지 못했어요")
+                val result = if (opened) tr("Opened $label", "Opened $label") else tr("Couldn't open $label", "Couldn't open $label")
                 if (!opened) post(r, result)
                 record(r, result)
             }
@@ -403,9 +403,9 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
     private suspend fun ask(r: Routine, a: RoutineAction.Ask, event: RoutineEvent) {
         val chats = AppGraph.chats
         val existing = r.conversationId?.takeIf { id -> chats.conversations().first().any { it.id == id } }
-        val conversation = existing ?: chats.createConversation(tr("Routine · ${r.title}", "루틴 · ${r.title}").take(TITLE_CHARS))
+        val conversation = existing ?: chats.createConversation(tr("Routine · ${r.title}", "Routine · ${r.title}").take(TITLE_CHARS))
         if (r.id != 0L && existing == null) store.update(r.id) { it.copy(conversationId = conversation) }
-        val run = RoutineRun.of(r, event) { reply -> record(r, reply ?: tr("No result", "결과 없음")) }
+        val run = RoutineRun.of(r, event) { reply -> record(r, reply ?: tr("No result", "No result")) }
         val text = RoutinePrompt.build(r, a.prompt, event, fixedSend = run.fixedSend)
         // Lost a race with a run the user just started: wait for it like any busy runner.
         if (!AppGraph.runner.send(conversation, text, Source.ROUTINE, routine = run)) defer(r, event)
@@ -439,7 +439,7 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
         if (!canPost()) return
         val plain = NotifyText.plain(text).ifBlank { text }
         val n = Notifier.builder(app, Notifier.Channel.ROUTINES, quietNow())
-            .setContentTitle(NotifyText.title(r.title, tr("Routine", "루틴")))
+            .setContentTitle(NotifyText.title(r.title, tr("Routine", "Routine")))
             .setContentText(NotifyText.firstLine(plain))
             .setStyle(Notification.BigTextStyle().bigText(NotifyText.clip(plain, NotifyText.BIG_CHARS)))
             .setCategory(Notification.CATEGORY_REMINDER)
@@ -454,7 +454,7 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
     private fun postBroken(text: String) {
         if (!canPost()) return
         val n = Notifier.builder(app, Notifier.Channel.ROUTINES, quietNow())
-            .setContentTitle(tr("Routine", "루틴"))
+            .setContentTitle(tr("Routine", "Routine"))
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setCategory(Notification.CATEGORY_ERROR)
@@ -472,12 +472,12 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val n = Notifier.builder(app, Notifier.Channel.ROUTINES, quietNow())
-            .setContentTitle(tr("Runs after unlock · ${r.title}", "잠금 해제 후 실행 · ${r.title}"))
+            .setContentTitle(tr("Runs after unlock · ${r.title}", "Runs after unlock · ${r.title}"))
             .setOnlyAlertOnce(true)
-            .setContentText(tr("This routine operates the phone, so it will run once you unlock. Tap to run", "폰을 조작하는 루틴이라 잠금을 풀면 실행할게요. 눌러서 실행"))
+            .setContentText(tr("This routine operates the phone, so it will run once you unlock. Tap to run", "This routine operates the phone, so it will run once you unlock. Tap to run"))
             .setCategory(Notification.CATEGORY_REMINDER)
             .setContentIntent(run)
-            .addAction(Notification.Action.Builder(null as Icon?, tr("Run", "실행"), run).build())
+            .addAction(Notification.Action.Builder(null as Icon?, tr("Run", "Run"), run).build())
             .setAutoCancel(true)
             .build()
         Notifier.post(app, TAG_ROUTINE, r.id.toInt(), n)
@@ -524,7 +524,7 @@ class RoutineSystem private constructor(private val app: Context) : RoutineHost 
             if (!AlarmReminderScheduler.notificationsOn(context)) return false
             val notification = Notifier.builder(context, Notifier.Channel.REMINDERS)
                 .setSmallIcon(R.drawable.ic_stat_reminder)
-                .setContentTitle(tr("Reminder", "알림"))
+                .setContentTitle(tr("Reminder", "Reminder"))
                 .setContentText(text)
                 .setStyle(Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_REMINDER)

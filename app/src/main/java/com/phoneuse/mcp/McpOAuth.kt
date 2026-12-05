@@ -64,7 +64,7 @@ class McpOAuth(
         val tokens = LoopbackLogin.run(
             openBrowser,
             authorizeUrl = { redirect, challenge, state ->
-                val registration = endpoints.registration ?: throw AuthException(tr("This server doesn't support app registration. Connect with a token instead", "이 서버는 앱 등록을 지원하지 않아요. 토큰으로 연결해 주세요"))
+                val registration = endpoints.registration ?: throw AuthException(tr("This server doesn't support app registration. Connect with a token instead", "This server doesn't support app registration. Connect with a token instead"))
                 val registered = register(registration, redirect)
                 client = registered
                 authorizeUrl(endpoints, registered.first, redirect, challenge, state, resource(serverUrl))
@@ -93,7 +93,7 @@ class McpOAuth(
     }
 
     suspend fun refresh(serverUrl: String, state: McpOAuthState): McpOAuthState {
-        val refresh = state.tokens.refreshToken ?: throw AuthException(tr("You need to sign in again", "다시 로그인해야 해요"))
+        val refresh = state.tokens.refreshToken ?: throw AuthException(tr("You need to sign in again", "You need to sign in again"))
         val tokens = OAuthTokenEndpoint.post(
             http,
             state.tokenEndpoint,
@@ -116,7 +116,7 @@ class McpOAuth(
      * authorization server metadata's `issuer` must be the issuer asked for (RFC 8414 3.3); otherwise login stops.
      */
     suspend fun discover(serverUrl: String, resourceMetadata: String?): McpAuthEndpoints {
-        val server = serverUrl.toHttpUrlOrNull() ?: throw AuthException(tr("The server address is invalid", "서버 주소가 올바르지 않아요"))
+        val server = serverUrl.toHttpUrlOrNull() ?: throw AuthException(tr("The server address is invalid", "The server address is invalid"))
         val origin = origin(server)
         val path = server.encodedPath.trimEnd('/')
         val resourceCandidates = listOfNotNull(
@@ -129,12 +129,12 @@ class McpOAuth(
             val wanted = resource(serverUrl)
             val d = declared.trimEnd('/')
             val sameOrigin = d.toHttpUrlOrNull()?.let { origin(it) == origin } == true
-            if (!sameOrigin || !(wanted == d || wanted.startsWith("$d/"))) throw AuthException(tr("The server's auth info doesn't match its address", "서버의 인증 정보가 주소와 맞지 않아요"))
+            if (!sameOrigin || !(wanted == d || wanted.startsWith("$d/"))) throw AuthException(tr("The server's auth info doesn't match its address", "The server's auth info doesn't match its address"))
         }
         val issuer = (prm?.get("authorization_servers") as? JsonArray)?.firstOrNull()?.let { (it as? JsonPrimitive)?.contentOrNull }
             ?.let { checked(it) } ?: origin
         val scopes = (prm?.get("scopes_supported") as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.orEmpty()
-        val iss = issuer.toHttpUrlOrNull() ?: throw AuthException(tr("The auth server address is invalid", "인증 서버 주소가 올바르지 않아요"))
+        val iss = issuer.toHttpUrlOrNull() ?: throw AuthException(tr("The auth server address is invalid", "The auth server address is invalid"))
         val issOrigin = origin(iss)
         val issPath = iss.encodedPath.trimEnd('/')
         val metadata = listOf(
@@ -144,7 +144,7 @@ class McpOAuth(
         ).distinct().firstNotNullOfOrNull { getJson(it) }
         if (metadata != null) {
             val declared = metadata.str("issuer")?.trimEnd('/')
-            if (declared != null && declared != issuer.trimEnd('/')) throw AuthException(tr("The auth server info doesn't match", "인증 서버 정보가 맞지 않아요"))
+            if (declared != null && declared != issuer.trimEnd('/')) throw AuthException(tr("The auth server info doesn't match", "The auth server info doesn't match"))
         }
         // Without any metadata, the 2025-03-26 default paths on the issuer's origin.
         val authorization = checked(metadata?.str("authorization_endpoint") ?: "$issOrigin/authorize")
@@ -155,8 +155,8 @@ class McpOAuth(
 
     /** [url] if it is https (or any http(s) when [requireHttps] is off); else login stops. */
     private fun checked(url: String): String {
-        val u = url.toHttpUrlOrNull() ?: throw AuthException(tr("The auth server address is invalid", "인증 서버 주소가 올바르지 않아요"))
-        if (requireHttps && !u.isHttps) throw AuthException(tr("The auth server address must be https", "인증 서버 주소는 https여야 해요"))
+        val u = url.toHttpUrlOrNull() ?: throw AuthException(tr("The auth server address is invalid", "The auth server address is invalid"))
+        if (requireHttps && !u.isHttps) throw AuthException(tr("The auth server address must be https", "The auth server address must be https"))
         return url
     }
 
@@ -178,16 +178,16 @@ class McpOAuth(
             val request = Request.Builder().url(endpoint).post(body.toString().toRequestBody(JSON_TYPE)).header("Accept", "application/json").build()
             try {
                 http.newCall(request).execute().use { r ->
-                    if (!r.isSuccessful) throw AuthException(tr("App registration failed (HTTP ${r.code})", "앱 등록에 실패했어요 (HTTP ${r.code})"), r.code)
+                    if (!r.isSuccessful) throw AuthException(tr("App registration failed (HTTP ${r.code})", "App registration failed (HTTP ${r.code})"), r.code)
                     json.parseToJsonElement(r.readCapped(METADATA_MAX_BYTES)).jsonObject
                 }
             } catch (e: IOException) {
-                throw AuthException(tr("Couldn't register the app because of a network error", "네트워크 오류로 앱을 등록하지 못했어요"))
+                throw AuthException(tr("Couldn't register the app because of a network error", "Couldn't register the app because of a network error"))
             } catch (e: IllegalArgumentException) {
-                throw AuthException(tr("Couldn't read the app registration response", "앱 등록 응답을 읽을 수 없어요"))
+                throw AuthException(tr("Couldn't read the app registration response", "Couldn't read the app registration response"))
             }
         }
-        val id = reply.str("client_id") ?: throw AuthException(tr("The app registration response has no client_id", "앱 등록 응답에 client_id가 없어요"))
+        val id = reply.str("client_id") ?: throw AuthException(tr("The app registration response has no client_id", "The app registration response has no client_id"))
         return id to reply.str("client_secret")
     }
 

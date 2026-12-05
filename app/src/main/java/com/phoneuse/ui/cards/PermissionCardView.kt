@@ -18,20 +18,20 @@ import com.phoneuse.ui.theme.pu
 @Composable
 fun PermissionCardView(card: PermissionCard, onAction: (CardAction) -> Unit, modifier: Modifier = Modifier) {
     val c = pu
-    CardBox(modifier, label = tr("${card.label} permission request", "${card.label} 권한 요청")) {
-        Text(tr("${card.label} permission needed", "${card.label} 권한이 필요해요"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text)
+    CardBox(modifier, label = tr("${card.label} permission request", "${card.label} permission request")) {
+        Text(tr("${card.label} permission needed", "${card.label} permission needed"), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text)
         Text(
             if (card.settings == PermissionCard.SETTINGS_NOTIFICATION_LISTENER) {
-                tr("Turn on OpenPhoneUse in Settings. When you come back, I'll pick up where I left off.", "설정 화면에서 OpenPhoneUse를 켜 주세요. 돌아오면 하던 일을 이어서 할게요.")
+                tr("Turn on OpenPhoneUse in Settings. When you come back, I'll pick up where I left off.", "Turn on OpenPhoneUse in Settings. When you come back, I'll pick up where I left off.")
             } else {
-                tr("Once you allow it, I'll pick up where I left off. I only use it when needed.", "허용하면 하던 일을 이어서 할게요. 필요할 때만 써요.")
+                tr("Once you allow it, I'll pick up where I left off. I only use it when needed.", "Once you allow it, I'll pick up where I left off. I only use it when needed.")
             },
             fontSize = 13.sp,
             color = c.textSub,
             modifier = Modifier.padding(top = 2.dp),
         )
         CardButton(
-            tr("Allow permission", "권한 허용"),
+            tr("Allow permission", "Allow permission"),
             { onAction(CardActions.requestPermission(card)) },
             Modifier
                 .fillMaxWidth()

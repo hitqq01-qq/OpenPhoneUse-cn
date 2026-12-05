@@ -50,7 +50,7 @@ suspend fun <T> OkHttpClient.callCancellable(request: Request, block: (Response,
 /** The body as UTF-8, failing with [TooLargeException] past [maxBytes] (never buffering more than that). */
 fun Response.readCapped(maxBytes: Long): String {
     val source = body?.source() ?: return ""
-    if (source.request(maxBytes + 1)) throw TooLargeException(tr("The response is too large", "응답이 너무 커요"))
+    if (source.request(maxBytes + 1)) throw TooLargeException(tr("The response is too large", "The response is too large"))
     return source.buffer.readUtf8()
 }
 
@@ -86,7 +86,7 @@ fun Response.readPrefix(maxBytes: Long): String {
 fun BufferedSource.readLineCapped(maxBytes: Long): String? {
     val idx = indexOf('\n'.code.toByte(), 0, maxBytes + 1)
     val line = if (idx == -1L) {
-        if (request(maxBytes + 1)) throw TooLargeException(tr("The response line is too long", "응답 줄이 너무 길어요"))
+        if (request(maxBytes + 1)) throw TooLargeException(tr("The response line is too long", "The response line is too long"))
         if (exhausted()) return null
         readUtf8()
     } else {

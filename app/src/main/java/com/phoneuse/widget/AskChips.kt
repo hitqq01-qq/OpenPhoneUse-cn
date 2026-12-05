@@ -74,29 +74,29 @@ object AskChips {
     /** Three defaults for the hour; the user's own asks and routines come before them. */
     fun timeOfDay(hour: Int): List<AskChip> = when (hour) {
         in 5..10 -> listOf(
-            AskChip(tr("Today at a glance", "오늘 한눈에"), BriefingText.TODAY_PROMPT),
-            AskChip(tr("Weather", "오늘 날씨"), tr("What's the weather today? Do I need an umbrella?", "오늘 날씨 어때? 우산 필요해?")),
-            AskChip(tr("Overnight messages", "밤사이 알림"), BriefingText.REPLY_PROMPT),
+            AskChip(tr("Today at a glance", "Today at a glance"), BriefingText.TODAY_PROMPT),
+            AskChip(tr("Weather", "Weather"), tr("What's the weather today? Do I need an umbrella?", "What's the weather today? Do I need an umbrella?")),
+            AskChip(tr("Overnight messages", "Overnight messages"), BriefingText.REPLY_PROMPT),
         )
         in 11..13 -> listOf(
-            AskChip(tr("Lunch nearby", "근처 점심"), tr("Recommend a good lunch place near me", "근처 점심 맛집 추천해줘")),
-            AskChip(tr("Rest of today", "남은 일정"), tr("What's left on my schedule today?", "오늘 남은 일정 알려줘")),
-            AskChip(tr("Needs a reply", "답장 필요"), BriefingText.REPLY_PROMPT),
+            AskChip(tr("Lunch nearby", "Lunch nearby"), tr("Recommend a good lunch place near me", "Recommend a good lunch place near me")),
+            AskChip(tr("Rest of today", "Rest of today"), tr("What's left on my schedule today?", "What's left on my schedule today?")),
+            AskChip(tr("Needs a reply", "Needs a reply"), BriefingText.REPLY_PROMPT),
         )
         in 14..17 -> listOf(
-            AskChip(tr("Rest of today", "남은 일정"), tr("What's left on my schedule today?", "오늘 남은 일정 알려줘")),
-            AskChip(tr("Needs a reply", "답장 필요"), BriefingText.REPLY_PROMPT),
-            AskChip(tr("Parcels", "택배 위치"), tr("Where are my parcels?", "택배 어디쯤 왔어?")),
+            AskChip(tr("Rest of today", "Rest of today"), tr("What's left on my schedule today?", "What's left on my schedule today?")),
+            AskChip(tr("Needs a reply", "Needs a reply"), BriefingText.REPLY_PROMPT),
+            AskChip(tr("Parcels", "Parcels"), tr("Where are my parcels?", "Where are my parcels?")),
         )
         in 18..21 -> listOf(
-            AskChip(tr("Tomorrow", "내일 일정"), tr("What's on my schedule tomorrow?", "내일 일정 알려줘")),
-            AskChip(tr("Dinner nearby", "저녁 메뉴"), tr("Recommend a dinner place near me", "근처 저녁 맛집 추천해줘")),
-            AskChip(tr("Today's notifications", "오늘 알림 요약"), tr("Summarize today's notifications", "오늘 알림 요약해줘")),
+            AskChip(tr("Tomorrow", "Tomorrow"), tr("What's on my schedule tomorrow?", "What's on my schedule tomorrow?")),
+            AskChip(tr("Dinner nearby", "Dinner nearby"), tr("Recommend a dinner place near me", "Recommend a dinner place near me")),
+            AskChip(tr("Today's notifications", "Today's notifications"), tr("Summarize today's notifications", "Summarize today's notifications")),
         )
         else -> listOf(
-            AskChip(tr("Alarm for 7", "7시 알람"), tr("Set an alarm for 7 AM tomorrow", "내일 아침 7시에 알람 맞춰줘")),
-            AskChip(tr("Tomorrow", "내일 일정"), tr("What's on my schedule tomorrow?", "내일 일정 알려줘")),
-            AskChip(tr("Do not disturb", "방해 금지"), tr("Turn on Do Not Disturb until 7 AM", "아침 7시까지 방해 금지 켜줘")),
+            AskChip(tr("Alarm for 7", "Alarm for 7"), tr("Set an alarm for 7 AM tomorrow", "Set an alarm for 7 AM tomorrow")),
+            AskChip(tr("Tomorrow", "Tomorrow"), tr("What's on my schedule tomorrow?", "What's on my schedule tomorrow?")),
+            AskChip(tr("Do not disturb", "Do not disturb"), tr("Turn on Do Not Disturb until 7 AM", "Turn on Do Not Disturb until 7 AM")),
         )
     }
 

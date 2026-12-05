@@ -35,7 +35,7 @@ fun ParcelCardView(card: ParcelCard, onAction: (CardAction) -> Unit, modifier: M
     val stage = card.stage()
     val current = (BAR.indexOf(stage).takeIf { it >= 0 } ?: if (stage == ParcelStage.PICKUP_READY) BAR.lastIndex else 0)
     val stageText = stage?.label() ?: card.status
-    CardBox(modifier, label = tr("Delivery status: ${card.title}, $stageText", "배송 상태: ${card.title}, $stageText")) {
+    CardBox(modifier, label = tr("Delivery status: ${card.title}, $stageText", "Delivery status: ${card.title}, $stageText")) {
         Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.Bottom) {
             Text(card.title, Modifier.weight(1f), fontSize = 16.sp, fontWeight = FontWeight.Bold, color = c.text, maxLines = 1)
             val sub = card.source?.takeIf { it.isNotBlank() } ?: listOfNotNull(card.carrier, card.tracking).joinToString(" ").takeIf { it.isNotBlank() }
@@ -84,8 +84,8 @@ fun ParcelCardView(card: ParcelCard, onAction: (CardAction) -> Unit, modifier: M
         }
         if (stage != ParcelStage.DELIVERED) {
             Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CardButton(tr("Ask to leave at door", "문 앞에 두라고 요청"), { onAction(CardActions.parcelLeaveAtDoor()) }, Modifier.weight(1f), height = 42.dp)
-                CardButton(tr("Notify on arrival", "도착하면 알림"), { onAction(CardActions.parcelNotifyArrival()) }, Modifier.weight(1f), height = 42.dp)
+                CardButton(tr("Ask to leave at door", "Ask to leave at door"), { onAction(CardActions.parcelLeaveAtDoor()) }, Modifier.weight(1f), height = 42.dp)
+                CardButton(tr("Notify on arrival", "Notify on arrival"), { onAction(CardActions.parcelNotifyArrival()) }, Modifier.weight(1f), height = 42.dp)
             }
         }
     }

@@ -46,7 +46,7 @@ class ContactsTool(private val source: ContactsSource) {
     }
 
     companion object {
-        val LABEL get() = tr("Contacts", "연락처")
+        val LABEL get() = tr("Contacts", "Contacts")
         val PERMISSIONS = listOf("android.permission.READ_CONTACTS")
         const val MAX = 10
         private const val MAX_EACH = 5

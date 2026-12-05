@@ -87,18 +87,18 @@ object MemoryLabels {
     /** "사람 · 오늘 ‘엄마 생신 선물’ 대화에서", "장소 · 10.12 대화에서", "나 · 직접 알려줌", or "… · 확실하지 않아요, 맞나요?". */
     fun sub(m: Memory, today: LocalDate, zone: ZoneId): String {
         val where = when {
-            m.confidence == Confidence.GUESS -> tr("Not sure, is this right?", "확실하지 않아요, 맞나요?")
-            m.conversationId == null -> tr("Told by you", "직접 알려줌")
+            m.confidence == Confidence.GUESS -> tr("Not sure, is this right?", "Not sure, is this right?")
+            m.conversationId == null -> tr("Told by you", "Told by you")
             else -> {
                 val day = Instant.ofEpochMilli(m.createdAt).atZone(zone).toLocalDate()
                 if (day == today) {
-                    m.origin?.takeIf { it.isNotBlank() }?.let { tr("From ‘$it’ chat today", "오늘 ‘$it’ 대화에서") } ?: tr("From a chat today", "오늘 대화에서")
+                    m.origin?.takeIf { it.isNotBlank() }?.let { tr("From ‘$it’ chat today", "From ‘$it’ chat today") } ?: tr("From a chat today", "From a chat today")
                 } else {
-                    tr("From a chat on ${day.monthValue}/${day.dayOfMonth}", "${day.monthValue}.${day.dayOfMonth} 대화에서")
+                    tr("From a chat on ${day.monthValue}/${day.dayOfMonth}", "From a chat on ${day.monthValue}/${day.dayOfMonth}")
                 }
             }
         }
-        val extra = listOfNotNull(m.date?.takeIf { it.isNotBlank() }, m.due?.takeIf { it.isNotBlank() }?.let { tr("Due $it", "기한 $it") })
+        val extra = listOfNotNull(m.date?.takeIf { it.isNotBlank() }, m.due?.takeIf { it.isNotBlank() }?.let { tr("Due $it", "Due $it") })
         return (listOf(m.kind.label) + extra + where).joinToString(" · ")
     }
 
@@ -155,7 +155,7 @@ fun MemoryScreen(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Toast.makeText(context, tr("Couldn't change the memory", "기억을 바꾸지 못했어요"), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, tr("Couldn't change the memory", "Couldn't change the memory"), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -165,7 +165,7 @@ fun MemoryScreen(
         act {
             store.delete(m.id)
             snackbar.currentSnackbarData?.dismiss()
-            val result = snackbar.showSnackbar(tr("Deleted · ${m.text}", "지웠어요 · ${m.text}"), actionLabel = tr("Undo", "되돌리기"), duration = SnackbarDuration.Short)
+            val result = snackbar.showSnackbar(tr("Deleted · ${m.text}", "Deleted · ${m.text}"), actionLabel = tr("Undo", "Undo"), duration = SnackbarDuration.Short)
             if (result == SnackbarResult.ActionPerformed) store.restore(m)
         }
     }
@@ -181,9 +181,9 @@ fun MemoryScreen(
                 Modifier.fillMaxWidth().height(56.dp).padding(start = 6.dp, end = 6.dp, top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (onBack != null) IconBtn(PuIcons.Back, tr("Back", "뒤로"), onBack) else Spacer(Modifier.width(44.dp))
-                Text(tr("Memory", "메모리"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
-                IconBtn(PuIcons.Plus, tr("Add memory", "기억 추가"), { adding = true })
+                if (onBack != null) IconBtn(PuIcons.Back, tr("Back", "Back"), onBack) else Spacer(Modifier.width(44.dp))
+                Text(tr("Memory", "Memory"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
+                IconBtn(PuIcons.Plus, tr("Add memory", "Add memory"), { adding = true })
             }
         }
 
@@ -198,7 +198,7 @@ fun MemoryScreen(
             if (!memoryOn) {
                 item(key = "off") {
                     Text(
-                        tr("Memory is off. It isn't used in answers and nothing new is saved.", "기억이 꺼져 있어요. 답할 때 쓰지 않고, 새로 저장하지도 않아요."),
+                        tr("Memory is off. It isn't used in answers and nothing new is saved.", "Memory is off. It isn't used in answers and nothing new is saved."),
                         Modifier.padding(bottom = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.sunken).padding(horizontal = 12.dp, vertical = 10.dp),
                         fontSize = 13.sp,
                         lineHeight = 19.sp,
@@ -208,14 +208,14 @@ fun MemoryScreen(
             }
             item(key = "search") {
                 Box(Modifier.padding(bottom = 12.dp)) {
-                    SearchField(query, { query = it }, if (wide) tr("Search memories", "기억 검색") else tr("Search memories · e.g. Mom", "기억 검색 · 예: 엄마"))
+                    SearchField(query, { query = it }, if (wide) tr("Search memories", "Search memories") else tr("Search memories · e.g. Mom", "Search memories · e.g. Mom"))
                 }
             }
             item(key = "tabs") {
                 val counts = memories.groupingBy { it.kind }.eachCount()
                 val kinds = BASE_TABS + MemoryKind.entries.filter { it !in BASE_TABS && (counts[it] ?: 0) > 0 }
                 Row(Modifier.padding(bottom = 12.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Tab(tr("All", "전체"), null, tab == null) { tab = null }
+                    Tab(tr("All", "All"), null, tab == null) { tab = null }
                     for (k in kinds) Tab(k.label, counts[k]?.takeIf { it > 0 }, tab == k) { tab = k }
                 }
             }
@@ -223,9 +223,9 @@ fun MemoryScreen(
                 item(key = "empty") {
                     Text(
                         when {
-                            memories.isEmpty() -> tr("Nothing remembered yet. Tell me in a chat or add something yourself.", "아직 기억하고 있는 게 없어요. 대화에서 알려주거나 직접 추가해 보세요.")
-                            query.isNotBlank() -> tr("No memories match ‘$query’.", "‘$query’에 맞는 기억이 없어요.")
-                            else -> tr("No memories in this category yet.", "이 분류에는 아직 기억이 없어요.")
+                            memories.isEmpty() -> tr("Nothing remembered yet. Tell me in a chat or add something yourself.", "Nothing remembered yet. Tell me in a chat or add something yourself.")
+                            query.isNotBlank() -> tr("No memories match ‘$query’.", "No memories match ‘$query’.")
+                            else -> tr("No memories in this category yet.", "No memories in this category yet.")
                         },
                         Modifier.fillMaxWidth().padding(vertical = 24.dp),
                         fontSize = 14.sp,
@@ -254,7 +254,7 @@ fun MemoryScreen(
     if (adding || editing != null) {
         val target = editing
         MemoryEditDialog(
-            title = if (target == null) tr("Add memory", "기억 추가") else tr("Edit memory", "기억 고치기"),
+            title = if (target == null) tr("Add memory", "Add memory") else tr("Edit memory", "Edit memory"),
             initialText = target?.text ?: "",
             initialKind = target?.kind ?: tab ?: MemoryKind.ME,
             onSave = { text, kind ->
@@ -279,21 +279,21 @@ private fun Header(count: Int, newThisWeek: Int, memoryOn: Boolean, wide: Boolea
     Row(Modifier.fillMaxWidth().padding(start = if (wide) 0.dp else 4.dp, end = if (wide) 0.dp else 4.dp, bottom = 12.dp), verticalAlignment = Alignment.Bottom) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (wide) {
-                Text(tr("Memory", "메모리"), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = c.text)
+                Text(tr("Memory", "Memory"), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = c.text)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("Memories ", "기억하고 있는 것 "), fontSize = 13.sp, color = c.textSub)
+                    Text(tr("Memories ", "Memories "), fontSize = 13.sp, color = c.textSub)
                     Text("$count", style = MonoStyle, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = c.text)
-                    Text(tr(" · $newThisWeek new this week", " · 이번 주 새로 ${newThisWeek}개"), fontSize = 13.sp, color = c.textSub)
+                    Text(tr(" · $newThisWeek new this week", " · $newThisWeek new this week"), fontSize = 13.sp, color = c.textSub)
                 }
             } else {
                 Text("$count", style = MonoStyle, fontSize = 30.sp, lineHeight = 30.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-1).sp, color = c.text)
-                Text(tr("Memories · $newThisWeek new this week", "기억하고 있는 것 · 이번 주 새로 ${newThisWeek}개"), fontSize = 13.sp, color = c.textSub)
+                Text(tr("Memories · $newThisWeek new this week", "Memories · $newThisWeek new this week"), fontSize = 13.sp, color = c.textSub)
             }
         }
-        SmallButton(if (memoryOn) tr("Turn memory off", "기억 끄기") else tr("Turn memory on", "기억 켜기"), primary = false) { onMemoryOn(!memoryOn) }
+        SmallButton(if (memoryOn) tr("Turn memory off", "Turn memory off") else tr("Turn memory on", "Turn memory on"), primary = false) { onMemoryOn(!memoryOn) }
         if (wide) {
             Spacer(Modifier.width(6.dp))
-            SmallButton(tr("Add manually", "직접 추가"), primary = true, onClick = onAdd)
+            SmallButton(tr("Add manually", "Add manually"), primary = true, onClick = onAdd)
         }
     }
 }
@@ -333,7 +333,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, placeholder: 
             .background(c.surface)
             .border(1.dp, c.line, shape)
             .padding(horizontal = 14.dp)
-            .semantics { contentDescription = tr("Search memories", "기억 검색") },
+            .semantics { contentDescription = tr("Search memories", "Search memories") },
         contentAlignment = Alignment.CenterStart,
     ) {
         if (value.isEmpty()) Text(placeholder, fontSize = 15.sp, color = c.textSub)
@@ -402,20 +402,20 @@ private fun MemoryRow(
                 Text(sub, Modifier.padding(top = 2.dp), fontSize = 12.sp, color = c.textSub)
                 if (guess) {
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        TinyButton(tr("Correct", "맞아요"), primary = true, onClick = onConfirm)
-                        TinyButton(tr("Delete", "지우기"), primary = false, onClick = onDelete)
+                        TinyButton(tr("Correct", "Correct"), primary = true, onClick = onConfirm)
+                        TinyButton(tr("Delete", "Delete"), primary = false, onClick = onDelete)
                     }
                 }
             }
             var menu by remember { mutableStateOf(false) }
             Box {
-                IconBtn(PuIcons.More, tr("Edit or delete this memory", "이 기억 고치거나 지우기"), { menu = true }, Modifier.size(40.dp), tint = c.textSub, iconSize = 18.dp)
+                IconBtn(PuIcons.More, tr("Edit or delete this memory", "Edit or delete this memory"), { menu = true }, Modifier.size(40.dp), tint = c.textSub, iconSize = 18.dp)
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = c.surface) {
-                    DropdownMenuItem(text = { Text(tr("Edit", "고치기"), color = c.text) }, onClick = {
+                    DropdownMenuItem(text = { Text(tr("Edit", "Edit"), color = c.text) }, onClick = {
                         menu = false
                         onEdit()
                     })
-                    DropdownMenuItem(text = { Text(tr("Delete", "지우기"), color = c.danger) }, onClick = {
+                    DropdownMenuItem(text = { Text(tr("Delete", "Delete"), color = c.danger) }, onClick = {
                         menu = false
                         onDelete()
                     })
@@ -471,13 +471,13 @@ private fun MemoryEditDialog(
                         .border(1.dp, c.inputBorder, shape)
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                 ) {
-                    if (text.isEmpty()) Text(tr("e.g. Mom's birthday is Nov 20", "예: 엄마 생신은 11월 20일"), fontSize = 15.sp, color = c.textSub)
+                    if (text.isEmpty()) Text(tr("e.g. Mom's birthday is Nov 20", "e.g. Mom's birthday is Nov 20"), fontSize = 15.sp, color = c.textSub)
                     BasicTextField(
                         text,
                         { text = it.take(MemoryStore.MAX_TEXT) },
                         textStyle = TextStyle(fontFamily = PlexSans, fontSize = 15.sp, lineHeight = 22.sp, color = c.text),
                         cursorBrush = SolidColor(c.accent),
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = tr("Memory text", "기억 내용") },
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = tr("Memory text", "Memory text") },
                     )
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -489,11 +489,11 @@ private fun MemoryEditDialog(
         },
         confirmButton = {
             TextButton(onClick = { onSave(text, kind) }, enabled = text.isNotBlank()) {
-                Text(tr("Save", "저장"), color = if (text.isNotBlank()) c.text else c.textSub, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                Text(tr("Save", "Save"), color = if (text.isNotBlank()) c.text else c.textSub, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(tr("Cancel", "취소"), color = c.text, fontSize = 15.sp) }
+            TextButton(onClick = onDismiss) { Text(tr("Cancel", "Cancel"), color = c.text, fontSize = 15.sp) }
         },
     )
 }

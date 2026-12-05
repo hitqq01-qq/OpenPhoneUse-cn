@@ -35,7 +35,7 @@ class LoopbackServer(
         socket = try {
             ServerSocket(port, 1, InetAddress.getByName("127.0.0.1"))
         } catch (e: IOException) {
-            throw AuthException(tr("Couldn't open the sign-in server", "로그인 서버를 열 수 없어요"))
+            throw AuthException(tr("Couldn't open the sign-in server", "Couldn't open the sign-in server"))
         }
     }
 
@@ -66,7 +66,7 @@ class LoopbackServer(
         while (true) {
             currentCoroutineContext().ensureActive()
             val remaining = deadline - System.currentTimeMillis()
-            if (remaining <= 0) throw AuthException(tr("Sign-in timed out", "로그인 시간이 지났어요"))
+            if (remaining <= 0) throw AuthException(tr("Sign-in timed out", "Sign-in timed out"))
             // Short accept slices so cancellation is noticed promptly.
             server.soTimeout = remaining.coerceAtMost(POLL_MS).toInt().coerceAtLeast(1)
             val client = try {
@@ -75,7 +75,7 @@ class LoopbackServer(
                 continue
             } catch (e: IOException) {
                 currentCoroutineContext().ensureActive() // A failure here would outrank the cancel and hide the real error.
-                throw AuthException(tr("The sign-in server ran into a problem", "로그인 서버에 문제가 생겼어요"))
+                throw AuthException(tr("The sign-in server ran into a problem", "The sign-in server ran into a problem"))
             }
             client.use { handle(it, expectedState)?.let { params -> return params } }
         }
@@ -105,16 +105,16 @@ class LoopbackServer(
         }
         val error = url.queryParameter("error")
         if (error != null) {
-            respond(client, 400, page(tr("Sign-in failed. Please try again in the app", "로그인에 실패했어요. 앱에서 다시 시도해 주세요")))
+            respond(client, 400, page(tr("Sign-in failed. Please try again in the app", "Sign-in failed. Please try again in the app")))
             val reason = error.lowercase().filter { it in 'a'..'z' || it == '_' }.take(40)
-            throw AuthException(tr("Sign-in was cancelled or failed ($reason)", "로그인이 취소되었거나 실패했어요 ($reason)"), code = reason)
+            throw AuthException(tr("Sign-in was cancelled or failed ($reason)", "Sign-in was cancelled or failed ($reason)"), code = reason)
         }
         val code = url.queryParameter("code")
         if (code.isNullOrEmpty()) {
-            respond(client, 400, page(tr("No sign-in code received. Please try again in the app", "로그인 코드가 없어요. 앱에서 다시 시도해 주세요")))
-            throw AuthException(tr("Didn't receive a sign-in code", "로그인 코드를 받지 못했어요"))
+            respond(client, 400, page(tr("No sign-in code received. Please try again in the app", "No sign-in code received. Please try again in the app")))
+            throw AuthException(tr("Didn't receive a sign-in code", "Didn't receive a sign-in code"))
         }
-        respond(client, 200, page(tr("Signed in. Go back to OpenPhoneUse to finish signing in", "로그인 완료. OpenPhoneUse로 돌아가야 로그인이 끝나요")))
+        respond(client, 200, page(tr("Signed in. Go back to OpenPhoneUse to finish signing in", "Signed in. Go back to OpenPhoneUse to finish signing in")))
         return url.queryParameterNames.associateWith { url.queryParameter(it).orEmpty() }
     }
 

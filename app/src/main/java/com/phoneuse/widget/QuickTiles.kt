@@ -44,12 +44,12 @@ object QuickTiles {
     private val serializer = ListSerializer(Wire.serializer())
 
     fun defaults(): List<QuickTile> = listOf(
-        QuickTile(tr("Silent 1 hour", "1시간 무음"), tr("Turn on Do Not Disturb for 1 hour", "1시간 동안 방해 금지 모드 켜줘"), TileIcon.MOON),
-        QuickTile(tr("Navigate home", "집으로 길안내"), tr("Start navigation home in my map app", "지도 앱으로 집까지 길안내 시작해줘"), TileIcon.HOME),
-        QuickTile(tr("Notification digest", "알림 요약"), tr("Summarize my notifications from today", "오늘 온 알림 요약해줘"), TileIcon.BELL),
-        QuickTile(tr("Tomorrow", "내일 일정"), tr("What's on my calendar tomorrow?", "내일 일정 알려줘"), TileIcon.CLOCK),
-        QuickTile(tr("Alarm 7:00", "7시 알람"), tr("Set an alarm for 7 AM tomorrow", "내일 아침 7시에 알람 맞춰줘"), TileIcon.CLOCK),
-        QuickTile(tr("Battery saver", "절전 모드"), tr("Turn on battery saver", "절전 모드 켜줘"), TileIcon.BOLT),
+        QuickTile(tr("Silent 1 hour", "Silent 1 hour"), tr("Turn on Do Not Disturb for 1 hour", "Turn on Do Not Disturb for 1 hour"), TileIcon.MOON),
+        QuickTile(tr("Navigate home", "Navigate home"), tr("Start navigation home in my map app", "Start navigation home in my map app"), TileIcon.HOME),
+        QuickTile(tr("Notification digest", "Notification digest"), tr("Summarize my notifications from today", "Summarize my notifications from today"), TileIcon.BELL),
+        QuickTile(tr("Tomorrow", "Tomorrow"), tr("What's on my calendar tomorrow?", "What's on my calendar tomorrow?"), TileIcon.CLOCK),
+        QuickTile(tr("Alarm 7:00", "Alarm 7:00"), tr("Set an alarm for 7 AM tomorrow", "Set an alarm for 7 AM tomorrow"), TileIcon.CLOCK),
+        QuickTile(tr("Battery saver", "Battery saver"), tr("Turn on battery saver", "Turn on battery saver"), TileIcon.BOLT),
     )
 
     /** Tiles kept: trimmed, cut to size, without blank prompts, at most [MAX_TILES]. A blank label takes the prompt's start. */

@@ -94,7 +94,7 @@ private fun Grid(tiles: List<QuickTile>) {
             Box(
                 GlanceModifier.width(44.dp).fillMaxHeight().cornerRadius(20.dp).clickable(actionStartActivity(configIntent(context))),
                 contentAlignment = Alignment.Center,
-            ) { WidgetIcon(R.drawable.ic_widget_edit, GlanceTheme.colors.onSurfaceVariant, 18.dp, tr("Edit", "편집")) }
+            ) { WidgetIcon(R.drawable.ic_widget_edit, GlanceTheme.colors.onSurfaceVariant, 18.dp, tr("Edit", "Edit")) }
         }
     }
 }

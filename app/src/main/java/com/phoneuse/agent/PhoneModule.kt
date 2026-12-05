@@ -205,7 +205,7 @@ internal class PhoneModule(
             lastLocation = LatLng(reply.lat, reply.lng)
             ok(reply.text)
         }
-        LocationReply.PermissionNeeded -> permissionNeeded(reply.text, tr("Location", "위치"), LocationTool.PERMISSIONS)
+        LocationReply.PermissionNeeded -> permissionNeeded(reply.text, tr("Location", "Location"), LocationTool.PERMISSIONS)
         is LocationReply.Failed -> ok(reply.text)
     }
 
@@ -242,12 +242,12 @@ internal class PhoneModule(
         if (!at.isAfter(now)) return fail("지난 시간이에요 ($time)")
         if (!scheduler.canNotify()) {
             return permissionNeeded(
-                ReminderScheduler.PERMISSION_NEEDED, tr("Notifications", "알림"), scheduler.notifyPermissions(), PermissionCard.SETTINGS_NOTIFICATIONS,
+                ReminderScheduler.PERMISSION_NEEDED, tr("Notifications", "Notifications"), scheduler.notifyPermissions(), PermissionCard.SETTINGS_NOTIFICATIONS,
             )
         }
         // In a run that read third-party text, the user sees the text before it becomes our own notification.
         if ((tainted() || historyTainted) &&
-            gate?.confirm(RiskCategory.CHANGE, tr("Schedule reminder: ${ReminderTime.describe(at, now)} \"${text.take(MAX_TEXT)}\"", "알림 예약: ${ReminderTime.describe(at, now)} \"${text.take(MAX_TEXT)}\"")) == false
+            gate?.confirm(RiskCategory.CHANGE, tr("Schedule reminder: ${ReminderTime.describe(at, now)} \"${text.take(MAX_TEXT)}\"", "Schedule reminder: ${ReminderTime.describe(at, now)} \"${text.take(MAX_TEXT)}\"")) == false
         ) {
             return ToolResult("CANCELLED by user", null, null, null)
         }

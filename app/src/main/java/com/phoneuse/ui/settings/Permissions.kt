@@ -33,26 +33,26 @@ object Permissions {
 
     fun status(context: Context, key: PermissionKey): PermissionStatus = when (key) {
         PermissionKey.ACCESSIBILITY -> PermissionStatus(
-            key, tr("Accessibility service", "접근성 서비스"), tr("Reads the screen and taps for you", "화면을 읽고 대신 눌러요"), accessibilityOn(context),
-            tr("If OpenPhoneUse is greyed out in the list: Settings › Apps › OpenPhoneUse › top-right ⋮ › Allow restricted settings, then turn it on again.", "목록에서 OpenPhoneUse가 회색으로 막혀 있으면: 설정 › 애플리케이션 › OpenPhoneUse › 오른쪽 위 ⋮ › ‘제한된 설정 허용’ 후 다시 켜 주세요."),
+            key, tr("Accessibility service", "Accessibility service"), tr("Reads the screen and taps for you", "Reads the screen and taps for you"), accessibilityOn(context),
+            tr("If OpenPhoneUse is greyed out in the list: Settings › Apps › OpenPhoneUse › top-right ⋮ › Allow restricted settings, then turn it on again.", "If OpenPhoneUse is greyed out in the list: Settings › Apps › OpenPhoneUse › top-right ⋮ › Allow restricted settings, then turn it on again."),
         )
         PermissionKey.ALL_FILES -> PermissionStatus(
-            key, tr("All files access", "모든 파일 접근"), tr("Tidies your Downloads and Photos folders", "다운로드·사진 폴더를 정리해요"), Environment.isExternalStorageManager(), null,
+            key, tr("All files access", "All files access"), tr("Tidies your Downloads and Photos folders", "Tidies your Downloads and Photos folders"), Environment.isExternalStorageManager(), null,
         )
         PermissionKey.NOTIFICATIONS -> PermissionStatus(
-            key, tr("Notifications", "알림"), tr("Tells you the result even when the app is closed", "앱을 닫아도 작업 결과를 알려줘요"),
+            key, tr("Notifications", "Notifications"), tr("Tells you the result even when the app is closed", "Tells you the result even when the app is closed"),
             context.getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() == true, null,
         )
         PermissionKey.NOTIFICATION_ACCESS -> PermissionStatus(
-            key, tr("Notification access", "알림 읽기"), tr("Groups incoming notifications into replies, money and parcels", "받은 알림을 답장·돈·택배로 묶어 요약해요"), PhoneUseNotificationListener.enabled(context),
-            tr("Notification text stays on your phone for 7 days and goes to the model only when you ask for a summary.", "알림 내용은 폰 안에만 7일 동안 두고, 요약을 부탁할 때만 모델에 보내요."),
+            key, tr("Notification access", "Notification access"), tr("Groups incoming notifications into replies, money and parcels", "Groups incoming notifications into replies, money and parcels"), PhoneUseNotificationListener.enabled(context),
+            tr("Notification text stays on your phone for 7 days and goes to the model only when you ask for a summary.", "Notification text stays on your phone for 7 days and goes to the model only when you ask for a summary."),
         )
         PermissionKey.ASSISTANT -> PermissionStatus(
-            key, tr("Default digital assistant", "기본 디지털 어시스턴트"), tr("Call it with the side button", "측면 버튼으로 바로 불러요"), assistantHeld(context),
-            tr("Galaxy: Settings › Advanced features › Side key › Press and hold › choose Wake digital assistant to call it with the side button.", "갤럭시: 설정 › 유용한 기능 › 측면 버튼 › 길게 누르기 › ‘디지털 어시스턴트 깨우기’를 고르면 측면 버튼으로 불러요."),
+            key, tr("Default digital assistant", "Default digital assistant"), tr("Call it with the side button", "Call it with the side button"), assistantHeld(context),
+            tr("Galaxy: Settings › Advanced features › Side key › Press and hold › choose Wake digital assistant to call it with the side button.", "Galaxy: Settings › Advanced features › Side key › Press and hold › choose Wake digital assistant to call it with the side button."),
         )
         PermissionKey.BATTERY -> PermissionStatus(
-            key, tr("Battery optimization exemption", "배터리 최적화 예외"), tr("Long tasks won't be cut off midway", "긴 작업이 중간에 끊기지 않아요"),
+            key, tr("Battery optimization exemption", "Battery optimization exemption"), tr("Long tasks won't be cut off midway", "Long tasks won't be cut off midway"),
             context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true,
             null,
         )
@@ -109,6 +109,6 @@ object Permissions {
                 continue
             }
         }
-        Toast.makeText(context, tr("Couldn't open the settings screen", "설정 화면을 열 수 없어요"), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, tr("Couldn't open the settings screen", "Couldn't open the settings screen"), Toast.LENGTH_SHORT).show()
     }
 }

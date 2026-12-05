@@ -78,7 +78,7 @@ internal object PointRisk {
                 maxOf(n.bounds.left - target.right, target.left - n.bounds.right, 0) <= radius
         }
 
-    val UNKNOWN: String get() = tr("Unknown button", "알 수 없는 버튼")
+    val UNKNOWN: String get() = tr("Unknown button", "Unknown button")
     private val ALWAYS = setOf(RiskCategory.MONEY, RiskCategory.SECURITY, RiskCategory.DELETE)
 
     private fun Bounds.contains(x: Int, y: Int) = x >= left && x < right && y >= top && y < bottom

@@ -53,7 +53,7 @@ class Connectors(
     /** Adds a server (by URL, optionally a pasted bearer token) and checks it answers; returns its tool count. */
     suspend fun addServer(url: String, token: String?, preset: String? = null, name: String? = null): Pair<McpServer, Int> {
         val clean = url.trim()
-        if (!isAllowedUrl(clean)) throw McpException(tr("The address must start with https://", "주소는 https://로 시작해야 해요"))
+        if (!isAllowedUrl(clean)) throw McpException(tr("The address must start with https://", "The address must start with https://"))
         store.load()
         val taken = store.servers.value.map { it.name }.toSet()
         val base = McpRegistry.part(name ?: preset ?: McpRegistry.serverName(clean), "server").lowercase().take(24)
@@ -81,7 +81,7 @@ class Connectors(
 
     /** OAuth login for a server that answered 401; then lists its tools. */
     suspend fun login(serverId: String, openBrowser: (String) -> Unit): Int {
-        val server = store.server(serverId) ?: throw McpException(tr("Server not found", "서버를 찾을 수 없어요"))
+        val server = store.server(serverId) ?: throw McpException(tr("Server not found", "Server not found"))
         val probe = McpClient(http, server.url)
         val metadata = try {
             probe.listTools()
@@ -111,7 +111,7 @@ class Connectors(
     }
 
     suspend fun testServer(serverId: String): Int {
-        val server = store.server(serverId) ?: throw McpException(tr("Server not found", "서버를 찾을 수 없어요"))
+        val server = store.server(serverId) ?: throw McpException(tr("Server not found", "Server not found"))
         return registry.refresh(server).size
     }
 
@@ -138,8 +138,8 @@ class Connectors(
             } catch (e: AuthException) {
                 log("MCP ${server.name}: token refresh failed (${e.status})")
                 val status = e.status
-                if (status == null || status >= 500) throw McpException(tr("Couldn't refresh the ${server.name} token. Please try again in a moment", "${server.name} 토큰을 갱신하지 못했어요. 잠시 뒤 다시 해 주세요"))
-                throw McpException(tr("You need to sign in to ${server.name} again (Connectors › Manage)", "${server.name}에 다시 로그인해야 해요 (커넥터 › 관리)"), 401)
+                if (status == null || status >= 500) throw McpException(tr("Couldn't refresh the ${server.name} token. Please try again in a moment", "Couldn't refresh the ${server.name} token. Please try again in a moment"))
+                throw McpException(tr("You need to sign in to ${server.name} again (Connectors › Manage)", "You need to sign in to ${server.name} again (Connectors › Manage)"), 401)
             }
         }
     }
@@ -191,11 +191,11 @@ class Connectors(
             val keys = args.keys.joinToString(", ") { McpRegistry.clean(it).take(NAME_PREVIEW) }
             val all = McpRegistry.clean(args.toString())
             val body = if (all.length > ARGS_PREVIEW) {
-                all.take(ARGS_PREVIEW) + tr("… (${all.length - ARGS_PREVIEW} more characters)", "… (${all.length - ARGS_PREVIEW}자 더 있음)")
+                all.take(ARGS_PREVIEW) + tr("… (${all.length - ARGS_PREVIEW} more characters)", "… (${all.length - ARGS_PREVIEW} more characters)")
             } else {
                 all
             }
-            return if (keys.isEmpty()) body else tr("[fields: $keys] $body", "[항목: $keys] $body")
+            return if (keys.isEmpty()) body else tr("[fields: $keys] $body", "[fields: $keys] $body")
         }
 
         /** MCP servers are reached over https only (the app allows no cleartext traffic). */

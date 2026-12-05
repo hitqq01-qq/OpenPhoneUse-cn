@@ -67,7 +67,7 @@ import com.phoneuse.i18n.Lang
 object UsageText {
     /** "월"…"일" for past days; the last day is "오늘". */
     fun dayLabel(day: DayUsage, isToday: Boolean): String =
-        if (isToday) tr("Today", "오늘") else day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, if (Lang.korean) Locale.KOREAN else Locale.ENGLISH)
+        if (isToday) tr("Today", "Today") else day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, if (Lang.korean) Locale.KOREAN else Locale.ENGLISH)
 
     /** Whole-number shares of each kind adding up to 100 (largest remainder); empty when there are no requests. */
     fun shares(counts: Map<RequestKind, Int>): Map<RequestKind, Int> {
@@ -85,11 +85,11 @@ object UsageText {
     }
 
     val KIND_NAMES get() = mapOf(
-        RequestKind.DEVICE to tr("Phone control", "폰 조작"),
-        RequestKind.CHAT to tr("Chat", "대화"),
-        RequestKind.SEARCH to tr("Search", "검색"),
-        RequestKind.ROUTINE to tr("Routines", "루틴"),
-        RequestKind.UNDERSTAND to tr("Notification analysis", "알림 분석"),
+        RequestKind.DEVICE to tr("Phone control", "Phone control"),
+        RequestKind.CHAT to tr("Chat", "Chat"),
+        RequestKind.SEARCH to tr("Search", "Search"),
+        RequestKind.ROUTINE to tr("Routines", "Routines"),
+        RequestKind.UNDERSTAND to tr("Notification analysis", "Notification analysis"),
     )
 
     /** "입력 5,000 · 출력 900 토큰" for the week, or null when nothing reported tokens. */
@@ -127,8 +127,8 @@ fun UsageScreen(
             Modifier.fillMaxWidth().height(56.dp).padding(start = 6.dp, end = 6.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconBtn(PuIcons.Back, tr("Back", "뒤로"), onBack)
-            Text(tr("Usage", "사용량"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
+            IconBtn(PuIcons.Back, tr("Back", "Back"), onBack)
+            Text(tr("Usage", "Usage"), Modifier.weight(1f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.text, textAlign = TextAlign.Center)
             Spacer(Modifier.width(44.dp))
         }
         Column(
@@ -142,8 +142,8 @@ fun UsageScreen(
             if (authMode == AuthMode.CHATGPT) PlanUsageCard()
             RequestsCard(days)
             SwitchGroup {
-                UsageSwitch(tr("Use a light model for routines", "루틴은 가벼운 모델로"), routineLight, first = true) { v -> scope.launch { settings.setRoutineLightModel(v) } }
-                UsageSwitch(tr("Quick helper (light model for simple repeats)", "빠른 도우미 (단순 반복은 가벼운 모델)"), helper) { v -> scope.launch { settings.setHelperModel(v) } }
+                UsageSwitch(tr("Use a light model for routines", "Use a light model for routines"), routineLight, first = true) { v -> scope.launch { settings.setRoutineLightModel(v) } }
+                UsageSwitch(tr("Quick helper (light model for simple repeats)", "Quick helper (light model for simple repeats)"), helper) { v -> scope.launch { settings.setHelperModel(v) } }
             }
         }
     }
@@ -169,15 +169,15 @@ private fun CardColumn(label: String, content: @Composable () -> Unit) {
 private fun PlanUsageCard() {
     val c = pu
     val context = LocalContext.current
-    CardColumn(tr("ChatGPT plan usage", "ChatGPT 요금제 사용량")) {
-        Text(tr("ChatGPT plan usage", "ChatGPT 요금제 사용량"), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = c.textSub)
+    CardColumn(tr("ChatGPT plan usage", "ChatGPT plan usage")) {
+        Text(tr("ChatGPT plan usage", "ChatGPT plan usage"), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = c.textSub)
         Text(
-            tr("Your remaining usage is shown in ChatGPT settings.", "남은 사용량은 ChatGPT 설정에서 볼 수 있어요."),
+            tr("Your remaining usage is shown in ChatGPT settings.", "Your remaining usage is shown in ChatGPT settings."),
             fontSize = 13.sp,
             lineHeight = 19.sp,
             color = c.textSub,
         )
-        PuButton(tr("Manage usage", "사용량 관리"), {
+        PuButton(tr("Manage usage", "Manage usage"), {
             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PlanConfig.MANAGE_USAGE_URL))) }
             Unit
         }, kind = ButtonKind.OUTLINE, height = 40.dp, radius = 12.dp, fontSize = 14)
@@ -197,10 +197,10 @@ private fun RequestsCard(days: List<DayUsage>) {
         RequestKind.ROUTINE to c.inputBorder,
         RequestKind.UNDERSTAND to c.textSub,
     )
-    CardColumn(tr("Last 7 days", "최근 7일")) {
+    CardColumn(tr("Last 7 days", "Last 7 days")) {
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(tr("Requests, last 7 days", "최근 7일 요청"), Modifier.weight(1f), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = c.textSub)
-            Text(tr("Total $total", "합계 $total"), style = MonoStyle, fontSize = 13.sp, color = c.textSub)
+            Text(tr("Requests, last 7 days", "Requests, last 7 days"), Modifier.weight(1f), fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = c.textSub)
+            Text(tr("Total $total", "Total $total"), style = MonoStyle, fontSize = 13.sp, color = c.textSub)
         }
         if (days.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -250,7 +250,7 @@ private fun RequestsCard(days: List<DayUsage>) {
 private fun DayBars(days: List<DayUsage>) {
     val c = pu
     val max = days.maxOf { it.total }.coerceAtLeast(1)
-    val description = tr("Requests per day, last 7 days: ", "최근 7일 요청 수 막대: ") +
+    val description = tr("Requests per day, last 7 days: ", "Requests per day, last 7 days: ") +
         days.mapIndexed { i, d -> "${UsageText.dayLabel(d, i == days.lastIndex)} ${d.total}" }.joinToString(", ")
     val past = c.switchOff
     val today = c.primary

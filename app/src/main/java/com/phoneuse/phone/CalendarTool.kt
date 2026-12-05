@@ -167,9 +167,9 @@ class CalendarTool(private val source: CalendarSource, private val priorCards: s
             conflicts = conflicts.map { EventConflict(it.title, it.start.toString(), it.end.toString()) },
         )
         val clash = if (conflicts.isEmpty()) {
-            tr("No overlapping events.", "겹치는 일정 없음.")
+            tr("No overlapping events.", "No overlapping events.")
         } else {
-            tr("Overlapping events: ", "겹치는 일정: ") + conflicts.joinToString("; ") { "${it.title} ${it.start.toLocalTime()}–${it.end.toLocalTime()}" } + "."
+            tr("Overlapping events: ", "Overlapping events: ") + conflicts.joinToString("; ") { "${it.title} ${it.start.toLocalTime()}–${it.end.toLocalTime()}" } + "."
         }
         return PhoneReply.Ok(
             tr(
@@ -208,7 +208,7 @@ class CalendarTool(private val source: CalendarSource, private val priorCards: s
     private fun permission() = PhoneReply.PermissionNeeded(LABEL, PERMISSIONS)
 
     companion object {
-        val LABEL get() = tr("Calendar", "캘린더")
+        val LABEL get() = tr("Calendar", "Calendar")
         /** Adding reads (conflicts, duplicates) and writes. */
         val PERMISSIONS = listOf("android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR")
 

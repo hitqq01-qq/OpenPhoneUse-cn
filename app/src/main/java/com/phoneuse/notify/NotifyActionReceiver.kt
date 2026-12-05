@@ -43,7 +43,7 @@ class NotifyActionReceiver : BroadcastReceiver() {
                 // Answered through the chat card's own path; a card that is gone or changed is left alone.
                 if (!AppGraph.runner.answerFromNotification(key, button)) {
                     Notifier.cancelNeedsOk(context)
-                    toast(context, tr("That request is no longer waiting", "이미 끝난 요청이에요"))
+                    toast(context, tr("That request is no longer waiting", "That request is no longer waiting"))
                 }
             }
             ACTION_FOLLOW_UP -> followUp(context, intent, ::signed)
@@ -83,7 +83,7 @@ class NotifyActionReceiver : BroadcastReceiver() {
         if (AppGraph.runner.send(id, text, Source.APP)) {
             // The new run brings its own result.
             Notifier.cancelResult(context, tag, notificationId)
-            toast(context, tr("Sent. You'll get the answer here", "보냈어요. 답이 오면 알려 드릴게요"))
+            toast(context, tr("Sent. You'll get the answer here", "Sent. You'll get the answer here"))
             return
         }
         // Another task is running: keep the result and the typed text, and send it as soon as the runner is free.
@@ -97,7 +97,7 @@ class NotifyActionReceiver : BroadcastReceiver() {
             if (sent) {
                 Notifier.cancelResult(app, tag, notificationId)
             } else {
-                toast(app, tr("Couldn't send your reply (busy). Reply from the app", "답장을 보내지 못했어요. 앱에서 보내 주세요"))
+                toast(app, tr("Couldn't send your reply (busy). Reply from the app", "Couldn't send your reply (busy). Reply from the app"))
             }
         }
     }

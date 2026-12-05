@@ -87,8 +87,8 @@ class SmsTool(
     }
 
     companion object {
-        val READ_NEEDED get() = MessagingReply.PermissionNeeded(tr("Read texts", "문자 읽기"), listOf("android.permission.READ_SMS"))
-        val SEND_NEEDED get() = MessagingReply.PermissionNeeded(tr("Send texts", "문자 보내기"), listOf("android.permission.SEND_SMS"))
+        val READ_NEEDED get() = MessagingReply.PermissionNeeded(tr("Read texts", "Read texts"), listOf("android.permission.READ_SMS"))
+        val SEND_NEEDED get() = MessagingReply.PermissionNeeded(tr("Send texts", "Send texts"), listOf("android.permission.SEND_SMS"))
         const val MAX_DAYS = 365
         private const val MAX_RESULTS = 30
         private const val MAX_BODY = 300
@@ -97,7 +97,7 @@ class SmsTool(
          * Starts the SEND summary of a text; ConfirmCopy shows the number and the whole body from it. It begins with
          * a private-use marker, so a summary that merely reads "문자 보내기 → …" is not drawn as an SMS card.
          */
-        val CONFIRM_PREFIX get() = "" + tr("Send text → ", "문자 보내기 → ")
+        val CONFIRM_PREFIX get() = "" + tr("Send text → ", "Send text → ")
 
         /** "문자 보내기 → 01012345678", then the whole body on the following lines. */
         /** [to] is the number, or "name (number)" for a contact. */

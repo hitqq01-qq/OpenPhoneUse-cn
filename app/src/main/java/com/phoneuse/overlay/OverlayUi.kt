@@ -260,22 +260,22 @@ fun DockContent(
             if (card == null) {
                 StatusHeader(state.phase, onStop)
                 LogLines(state)
-                input(tr("Add instruction…", "지시 추가…"), false)
+                input(tr("Add instruction…", "Add instruction…"), false)
                 Row(
                     Modifier.align(Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(PuIcons.Lock, null, tint = c.textSub, modifier = Modifier.size(12.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text(tr("Screen touch is locked while I work", "작업 중에는 화면 터치가 잠겨요"), fontSize = 11.5.sp, color = c.textSub)
+                    Text(tr("Screen touch is locked while I work", "Screen touch is locked while I work"), fontSize = 11.5.sp, color = c.textSub)
                 }
             } else {
                 CardBody(card) { result -> onCardResult(card.id, result) }
-                input(if (card is DockCard.Ask) tr("You can type another answer", "다른 답을 써도 돼요") else tr("Tell me if you want it different", "다르게 하려면 말해 주세요"), true)
+                input(if (card is DockCard.Ask) tr("You can type another answer", "You can type another answer") else tr("Tell me if you want it different", "Tell me if you want it different"), true)
             }
             if (sendRefused) {
                 Text(
-                    tr("Still here. Send again when the task finishes", "입력창에 남아 있어요. 작업이 끝나면 다시 보내 주세요"),
+                    tr("Still here. Send again when the task finishes", "Still here. Send again when the task finishes"),
                     Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     fontSize = 13.sp, color = c.textSub,
                 )
@@ -293,10 +293,10 @@ private fun StatusHeader(phase: AgentPhase, onStop: () -> Unit) {
         Spacer(Modifier.width(10.dp))
         Text(
             when (phase) {
-                AgentPhase.THINKING -> tr("Thinking", "생각 중")
-                AgentPhase.ACTING -> tr("Operating the phone", "폰 조작 중")
-                AgentPhase.WAITING_USER -> tr("Waiting for your answer", "답을 기다리는 중")
-                AgentPhase.IDLE -> tr("Wrapping up", "정리 중")
+                AgentPhase.THINKING -> tr("Thinking", "Thinking")
+                AgentPhase.ACTING -> tr("Operating the phone", "Operating the phone")
+                AgentPhase.WAITING_USER -> tr("Waiting for your answer", "Waiting for your answer")
+                AgentPhase.IDLE -> tr("Wrapping up", "Wrapping up")
             },
             Modifier.weight(1f),
             fontSize = 14.5.sp,
@@ -314,7 +314,7 @@ private fun StatusHeader(phase: AgentPhase, onStop: () -> Unit) {
         ) {
             Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(c.danger))
             Spacer(Modifier.width(6.dp))
-            Text(tr("Stop", "중단"), fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = c.danger)
+            Text(tr("Stop", "Stop"), fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = c.danger)
         }
     }
 }
@@ -392,7 +392,7 @@ private fun InputPill(
                 keyboardActions = KeyboardActions(onSend = { onSend() }),
             )
         }
-        IconBtn(PuIcons.Mic, tr("Voice input", "음성 입력"), onClick = onVoice, tint = c.textSub, modifier = Modifier.size(48.dp))
+        IconBtn(PuIcons.Mic, tr("Voice input", "Voice input"), onClick = onVoice, tint = c.textSub, modifier = Modifier.size(48.dp))
         if (stopInPill && text.isBlank()) {
             Box(
                 Modifier
@@ -400,7 +400,7 @@ private fun InputPill(
                     .clip(CircleShape)
                     .background(c.dangerSoft)
                     .clickable(role = Role.Button, onClick = onStop)
-                    .semantics { contentDescription = tr("Stop", "중단") },
+                    .semantics { contentDescription = tr("Stop", "Stop") },
                 contentAlignment = Alignment.Center,
             ) {
                 Box(Modifier.size(11.dp).clip(RoundedCornerShape(2.dp)).background(c.danger))
@@ -423,7 +423,7 @@ private fun ColumnScope.CardBody(card: DockCard, onResult: (String) -> Unit) {
             ConfirmDetails(copy)
             copy.note?.let { Text(it, fontSize = 12.5.sp, lineHeight = 18.sp, color = c.textSub) }
             ButtonPair {
-                PuButton(tr("Deny", "거부"), { onResult(OverlayUserGate.CONFIRM_NO) }, Modifier.weight(1f), ButtonKind.OUTLINE)
+                PuButton(tr("Deny", "Deny"), { onResult(OverlayUserGate.CONFIRM_NO) }, Modifier.weight(1f), ButtonKind.OUTLINE)
                 PuButton(
                     copy.allowLabel,
                     { onResult(OverlayUserGate.CONFIRM_YES) },

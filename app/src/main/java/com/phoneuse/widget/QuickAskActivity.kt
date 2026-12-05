@@ -121,7 +121,7 @@ class QuickAskActivity : ComponentActivity() {
     private fun launchSpeech(language: VoiceLanguage) {
         val speech = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_PROMPT, tr("Speak now", "말해 주세요"))
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, tr("Speak now", "Speak now"))
             .apply {
                 language.tag?.let {
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE, it)
@@ -131,7 +131,7 @@ class QuickAskActivity : ComponentActivity() {
         try {
             voice.launch(speech)
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, tr("Voice input isn't available on this device", "이 기기에서 음성 입력을 쓸 수 없어요"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, tr("Voice input isn't available on this device", "Voice input isn't available on this device"), Toast.LENGTH_SHORT).show()
             if (mode == QuickAskMode.VOICE) finish()
         }
     }
@@ -155,11 +155,11 @@ class QuickAskActivity : ComponentActivity() {
         lifecycleScope.launch {
             val message = try {
                 AppGraph.memories.add(NewMemory(text, MemoryKind.ME))
-                tr("Remembered", "기억했어요")
+                tr("Remembered", "Remembered")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                tr("Couldn't save the memory", "기억하지 못했어요")
+                tr("Couldn't save the memory", "Couldn't save the memory")
             }
             Toast.makeText(app, message, Toast.LENGTH_SHORT).show()
             finish()
@@ -192,14 +192,14 @@ private fun Sheet(
         if (mode == QuickAskMode.ASK) chips = AskBarWidget.loadChips(context)
     }
     val title = when (mode) {
-        QuickAskMode.FOLLOW_UP -> tr("Follow up", "이어서 묻기")
-        QuickAskMode.REMEMBER -> tr("Remember this", "기억해 줘")
-        else -> tr("Ask ${WidgetText.appName}", "${WidgetText.appName}에게 물어보기")
+        QuickAskMode.FOLLOW_UP -> tr("Follow up", "Follow up")
+        QuickAskMode.REMEMBER -> tr("Remember this", "Remember this")
+        else -> tr("Ask ${WidgetText.appName}", "Ask ${WidgetText.appName}")
     }
     val hint = when (mode) {
-        QuickAskMode.FOLLOW_UP -> tr("Ask about the last result", "방금 결과에 이어서 물어보세요")
-        QuickAskMode.REMEMBER -> tr("e.g. My locker code is on the fridge", "예: 우리 집 와이파이는 거실 공유기")
-        else -> tr("What should I do?", "무엇을 해 드릴까요?")
+        QuickAskMode.FOLLOW_UP -> tr("Ask about the last result", "Ask about the last result")
+        QuickAskMode.REMEMBER -> tr("e.g. My locker code is on the fridge", "e.g. My locker code is on the fridge")
+        else -> tr("What should I do?", "What should I do?")
     }
     Box(
         Modifier.fillMaxSize().background(c.scrim)
@@ -218,7 +218,7 @@ private fun Sheet(
             Text(title, color = c.text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
             if (mode == QuickAskMode.REMEMBER && !memoryOn) {
                 Spacer(Modifier.height(4.dp))
-                Text(tr("Memory is off in Settings, so this won't be used in answers.", "설정에서 기억이 꺼져 있어 답에 쓰이지 않아요."), color = c.textSub, fontSize = 13.sp)
+                Text(tr("Memory is off in Settings, so this won't be used in answers.", "Memory is off in Settings, so this won't be used in answers."), color = c.textSub, fontSize = 13.sp)
             }
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -244,7 +244,7 @@ private fun Sheet(
                 }
                 Spacer(Modifier.width(6.dp))
                 if (text.isBlank() && mode != QuickAskMode.REMEMBER) {
-                    IconBtn(PuIcons.Mic, tr("Voice", "음성"), onMic)
+                    IconBtn(PuIcons.Mic, tr("Voice", "Voice"), onMic)
                 } else {
                     SendCircle(onClick = { onSubmit(text) }, enabled = text.isNotBlank())
                 }

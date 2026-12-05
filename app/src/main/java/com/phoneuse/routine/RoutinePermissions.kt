@@ -21,7 +21,7 @@ object RoutinePermissions {
     const val LISTENER = "phoneuse:notification_listener"
 
     /** The label of the background-location card. */
-    val ALWAYS_LABEL: String get() = tr("Location: Allow all the time", "위치 '항상 허용'")
+    val ALWAYS_LABEL: String get() = tr("Location: Allow all the time", "Location: Allow all the time")
 
     /** Guidance shown with the background-location card. */
     val ALWAYS_HINT: String get() = tr(
@@ -31,7 +31,7 @@ object RoutinePermissions {
 
     data class Need(val required: String, val card: PermissionCard)
 
-    private val location get() = Need(FINE, PermissionCard(tr("Location", "위치"), listOf(FINE, COARSE)))
+    private val location get() = Need(FINE, PermissionCard(tr("Location", "Location"), listOf(FINE, COARSE)))
     private val always get() = Need(BACKGROUND, PermissionCard(ALWAYS_LABEL, listOf(BACKGROUND)))
 
     fun needs(routine: Routine, sdk: Int): List<Need> = buildList {
@@ -41,7 +41,7 @@ object RoutinePermissions {
                 add(always)
             }
             is Trigger.Device -> when (t.kind) {
-                DeviceKind.BLUETOOTH_CONNECTED -> if (sdk >= 31) add(Need(BLUETOOTH, PermissionCard(tr("Nearby devices", "근처 기기"), listOf(BLUETOOTH))))
+                DeviceKind.BLUETOOTH_CONNECTED -> if (sdk >= 31) add(Need(BLUETOOTH, PermissionCard(tr("Nearby devices", "Nearby devices"), listOf(BLUETOOTH))))
                 // The Wi-Fi name is location data: precise location, and in the background.
                 DeviceKind.WIFI_CONNECTED -> if (t.detail != null) {
                     add(location)
@@ -49,12 +49,12 @@ object RoutinePermissions {
                 }
                 else -> Unit
             }
-            is Trigger.BeforeEvent -> add(Need(CALENDAR, PermissionCard(tr("Calendar", "캘린더"), listOf(CALENDAR))))
-            is Trigger.Notification -> add(Need(LISTENER, PermissionCard(tr("Notification access", "알림 읽기"), emptyList(), PermissionCard.SETTINGS_NOTIFICATION_LISTENER)))
+            is Trigger.BeforeEvent -> add(Need(CALENDAR, PermissionCard(tr("Calendar", "Calendar"), listOf(CALENDAR))))
+            is Trigger.Notification -> add(Need(LISTENER, PermissionCard(tr("Notification access", "Notification access"), emptyList(), PermissionCard.SETTINGS_NOTIFICATION_LISTENER)))
             else -> Unit
         }
         // Results and "잠금 해제 후 실행" are notifications.
-        if (sdk >= 33) add(Need(NOTIFICATIONS, PermissionCard(tr("Notifications", "알림"), listOf(NOTIFICATIONS), PermissionCard.SETTINGS_NOTIFICATIONS)))
+        if (sdk >= 33) add(Need(NOTIFICATIONS, PermissionCard(tr("Notifications", "Notifications"), listOf(NOTIFICATIONS), PermissionCard.SETTINGS_NOTIFICATIONS)))
     }
 
     /**
@@ -63,9 +63,9 @@ object RoutinePermissions {
      * it too; [placesPaused]: Play services dropped the geofences because location is off.
      */
     fun warning(routine: Routine, accessibilityOn: Boolean, placesPaused: Boolean): String? = when {
-        routine.trigger is Trigger.Place && placesPaused -> tr("Paused because location is off. Turn location on to resume.", "위치가 꺼져 있어 멈췄어요. 위치를 켜면 다시 시작해요.")
-        !accessibilityOn && routine.trigger is Trigger.Device -> tr("Won't run because the accessibility service is off. Turn on OpenPhoneUse in Settings › Accessibility.", "접근성 서비스가 꺼져 있어 실행되지 않아요. 설정 › 접근성에서 OpenPhoneUse를 켜 주세요.")
-        !accessibilityOn && routine.needsDevice -> tr("Can't operate apps because the accessibility service is off. Turn on OpenPhoneUse in Settings › Accessibility.", "접근성 서비스가 꺼져 있어 앱을 조작할 수 없어요. 설정 › 접근성에서 OpenPhoneUse를 켜 주세요.")
+        routine.trigger is Trigger.Place && placesPaused -> tr("Paused because location is off. Turn location on to resume.", "Paused because location is off. Turn location on to resume.")
+        !accessibilityOn && routine.trigger is Trigger.Device -> tr("Won't run because the accessibility service is off. Turn on OpenPhoneUse in Settings › Accessibility.", "Won't run because the accessibility service is off. Turn on OpenPhoneUse in Settings › Accessibility.")
+        !accessibilityOn && routine.needsDevice -> tr("Can't operate apps because the accessibility service is off. Turn on OpenPhoneUse in Settings › Accessibility.", "Can't operate apps because the accessibility service is off. Turn on OpenPhoneUse in Settings › Accessibility.")
         else -> null
     }
 

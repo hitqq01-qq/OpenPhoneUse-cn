@@ -88,8 +88,8 @@ internal fun HandoffBar(
     ) {
         key(card.id) {
             // Only the reason is live, and only until the user first opens it. Moving the bar does not repeat it.
-            val toggleLabel = if (expanded) tr("Hide handoff instructions", "직접 조작 안내 접기")
-                else tr("Show handoff instructions", "직접 조작 안내 펼치기")
+            val toggleLabel = if (expanded) tr("Hide handoff instructions", "Hide handoff instructions")
+                else tr("Show handoff instructions", "Show handoff instructions")
             Row(
                 Modifier
                     .onSizeChanged { if (!expanded) reasonHeight = it.height }
@@ -128,17 +128,17 @@ internal fun HandoffBar(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             PuButton(
-                tr("Move", "이동"),
+                tr("Move", "Move"),
                 onClick = {
                     expanded = false
                     onMove()
                 },
                 modifier = Modifier.semantics {
-                    onClick(label = tr("Move panel to the opposite edge", "패널을 반대쪽 가장자리로 이동"), action = null)
+                    onClick(label = tr("Move panel to the opposite edge", "Move panel to the opposite edge"), action = null)
                 },
                 kind = ButtonKind.OUTLINE, fontSize = 14,
             )
-            PuButton(tr("Done, continue", "완료, 이어서 해줘"), onDone, fontSize = 14, maxLines = Int.MAX_VALUE)
+            PuButton(tr("Done, continue", "Done, continue"), onDone, fontSize = 14, maxLines = Int.MAX_VALUE)
             StopCircle(onStop, Modifier.size(48.dp))
         }
     }

@@ -94,7 +94,7 @@ fun DrawerContent(
             ) {
                 Icon(PuIcons.Plus, null, tint = c.text, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(tr("New chat", "새 대화"), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = c.text)
+                Text(tr("New chat", "New chat"), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = c.text)
             }
         }
 
@@ -112,16 +112,16 @@ fun DrawerContent(
                     .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(tr("Routines", "루틴"), Modifier.weight(1f), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = c.text)
+                Text(tr("Routines", "Routines"), Modifier.weight(1f), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = c.text)
                 Text("$routinesOn", fontSize = 13.sp, color = c.textSub, style = com.phoneuse.ui.theme.MonoStyle)
             }
         }
 
         if (groups.isEmpty()) {
             Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp)) {
-                Text(tr("No chats yet", "아직 대화가 없어요"), fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
+                Text(tr("No chats yet", "No chats yet"), fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
                 Spacer(Modifier.height(4.dp))
-                Text(tr("Chats pile up here once you ask for something.", "할 일을 말하면 여기에 쌓여요."), fontSize = 13.sp, color = c.textSub)
+                Text(tr("Chats pile up here once you ask for something.", "Chats pile up here once you ask for something."), fontSize = 13.sp, color = c.textSub)
             }
         } else {
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)) {
@@ -164,7 +164,7 @@ fun DrawerContent(
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(tr("Settings", "설정"), fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
+                Text(tr("Settings", "Settings"), fontSize = 14.5.sp, fontWeight = FontWeight.Medium, color = c.text)
                 Text(accountLine, fontSize = 12.5.sp, color = c.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -172,9 +172,9 @@ fun DrawerContent(
 
     confirmDelete?.let { conv ->
         DeleteDialog(
-            title = tr("Delete this chat?", "대화를 지울까요?"),
-            body = tr("“${conv.title}” and all its messages will be deleted. This can't be undone.", "‘${conv.title}’ 대화와 메시지가 모두 지워져요. 되돌릴 수 없어요."),
-            confirm = tr("Delete", "삭제"),
+            title = tr("Delete this chat?", "Delete this chat?"),
+            body = tr("“${conv.title}” and all its messages will be deleted. This can't be undone.", "“${conv.title}” and all its messages will be deleted. This can't be undone."),
+            confirm = tr("Delete", "Delete"),
             onConfirm = {
                 onDelete(conv.id)
                 confirmDelete = null
@@ -197,7 +197,7 @@ private fun ConversationRow(conv: Conversation, selected: Boolean, time: String,
             .background(if (selected) c.bubble else Color.Transparent)
             .combinedClickable(
                 onClick = onClick,
-                onLongClickLabel = tr("Delete chat", "대화 삭제"),
+                onLongClickLabel = tr("Delete chat", "Delete chat"),
                 onLongClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     onLongClick()
@@ -207,7 +207,7 @@ private fun ConversationRow(conv: Conversation, selected: Boolean, time: String,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            conv.title.ifBlank { tr("New chat", "새 대화") },
+            conv.title.ifBlank { tr("New chat", "New chat") },
             Modifier.weight(1f),
             fontSize = 14.5.sp,
             fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
@@ -234,7 +234,7 @@ fun DeleteDialog(title: String, body: String, confirm: String, onConfirm: () -> 
             TextButton(onClick = onConfirm) { Text(confirm, color = c.danger, fontWeight = FontWeight.SemiBold, fontSize = 15.sp) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(tr("Cancel", "취소"), color = c.text, fontSize = 15.sp) }
+            TextButton(onClick = onDismiss) { Text(tr("Cancel", "Cancel"), color = c.text, fontSize = 15.sp) }
         },
     )
 }

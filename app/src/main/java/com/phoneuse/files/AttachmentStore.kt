@@ -79,12 +79,12 @@ class AttachmentStore(context: Context) {
             throw e
         } catch (e: Exception) {
             null
-        } ?: return Result.Refused(tr("Couldn't capture the screen", "화면을 찍지 못했어요"))
+        } ?: return Result.Refused(tr("Couldn't capture the screen", "Couldn't capture the screen"))
         val attachment = io("screen") {
             val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@io null
             save(scaled(bitmap))
         }
-        return if (attachment != null) Result.Added(listOf(attachment)) else Result.Refused(tr("Couldn't capture the screen", "화면을 찍지 못했어요"))
+        return if (attachment != null) Result.Added(listOf(attachment)) else Result.Refused(tr("Couldn't capture the screen", "Couldn't capture the screen"))
     }
 
     /** A text file becomes its text (up to [Attachment.MAX_TEXT_CHARS]); a PDF its first [PDF_PAGES] pages as images. */
@@ -96,7 +96,7 @@ class AttachmentStore(context: Context) {
             }
         } catch (e: Exception) {
             null
-        } ?: uri.lastPathSegment ?: tr("file", "파일")
+        } ?: uri.lastPathSegment ?: tr("file", "file")
         val mime = try {
             resolver.getType(uri)
         } catch (e: Exception) {
@@ -112,7 +112,7 @@ class AttachmentStore(context: Context) {
             throw e
         } catch (e: Exception) {
             Log.w(TAG, "import document failed", e)
-            Result.Refused(tr("Couldn't read the file", "파일을 읽지 못했어요"))
+            Result.Refused(tr("Couldn't read the file", "Couldn't read the file"))
         }
     }
 
@@ -145,12 +145,12 @@ class AttachmentStore(context: Context) {
     }
 
     private fun pdf(uri: Uri, name: String): Result {
-        val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: return Result.Refused(tr("Couldn't read the file", "파일을 읽지 못했어요"))
+        val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: return Result.Refused(tr("Couldn't read the file", "Couldn't read the file"))
         val opened = try {
             PdfRenderer(pfd)
         } catch (e: Exception) {
             pfd.close()
-            if (e is SecurityException) return Result.Refused(tr("Can't open a locked PDF", "잠긴 PDF는 열 수 없어요"))
+            if (e is SecurityException) return Result.Refused(tr("Can't open a locked PDF", "Can't open a locked PDF"))
             throw e
         }
         // Pages already saved are deleted again when a later page fails.
@@ -165,22 +165,22 @@ class AttachmentStore(context: Context) {
                         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                         bitmap.eraseColor(Color.WHITE)
                         page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                        pages += save(bitmap, tr("$name p.${i + 1}", "$name ${i + 1}쪽"))
+                        pages += save(bitmap, tr("$name p.${i + 1}", "$name p.${i + 1}"))
                     }
                 }
             }
         } catch (e: Throwable) {
             AttachmentFiles.delete(pages, dir)
             // Password-protected PDFs.
-            if (e is SecurityException) return Result.Refused(tr("Can't open a locked PDF", "잠긴 PDF는 열 수 없어요"))
+            if (e is SecurityException) return Result.Refused(tr("Can't open a locked PDF", "Can't open a locked PDF"))
             throw e
         }
-        if (pages.isEmpty()) return Result.Refused(tr("This PDF is empty", "빈 PDF예요"))
-        return Result.Added(pages, if (total > PDF_PAGES) tr("Attached only the first $PDF_PAGES pages of the PDF", "PDF는 앞 ${PDF_PAGES}쪽만 붙였어요") else null)
+        if (pages.isEmpty()) return Result.Refused(tr("This PDF is empty", "This PDF is empty"))
+        return Result.Added(pages, if (total > PDF_PAGES) tr("Attached only the first $PDF_PAGES pages of the PDF", "Attached only the first $PDF_PAGES pages of the PDF") else null)
     }
 
     private fun text(uri: Uri, name: String): Result {
-        val stream = context.contentResolver.openInputStream(uri) ?: return Result.Refused(tr("Couldn't read the file", "파일을 읽지 못했어요"))
+        val stream = context.contentResolver.openInputStream(uri) ?: return Result.Refused(tr("Couldn't read the file", "Couldn't read the file"))
         // Bounded: enough bytes for the character cap in any supported encoding, plus one to tell if there is more.
         val limit = TextDecoding.bytesFor(Attachment.MAX_TEXT_CHARS)
         val buffer = ByteArray(limit + 1)
@@ -194,9 +194,9 @@ class AttachmentStore(context: Context) {
         }
         val more = read > limit
         val text = TextDecoding.decode(buffer.copyOf(minOf(read, limit))) ?: return Result.Refused(UNREADABLE)
-        if (text.isBlank()) return Result.Refused(tr("This file is empty", "빈 파일이에요"))
+        if (text.isBlank()) return Result.Refused(tr("This file is empty", "This file is empty"))
         val cut = more || text.length > Attachment.MAX_TEXT_CHARS
-        return Result.Added(listOf(Attachment.text(if (cut) tr("$name (first 20,000 characters)", "$name (앞 20,000자)") else name, text)))
+        return Result.Added(listOf(Attachment.text(if (cut) tr("$name (first 20,000 characters)", "$name (first 20,000 characters)") else name, text)))
     }
 
     private fun decode(source: ImageDecoder.Source): Attachment {
@@ -254,10 +254,10 @@ class AttachmentStore(context: Context) {
     companion object {
         private const val TAG = "AttachmentStore"
         const val PDF_PAGES = 3
-        val USE_SIDE_BUTTON get() = tr("Use the side button sheet for the screen you just saw", "방금 본 화면은 측면 버튼 시트에서 쓰세요")
-        val NEED_SERVICE get() = tr("Turn on the accessibility service to use the last screen", "방금 화면을 쓰려면 접근성 서비스를 켜 주세요")
-        val UNSUPPORTED get() = tr("Only text or PDF files can be attached", "텍스트나 PDF 파일만 붙일 수 있어요")
-        val UNREADABLE get() = tr("The text in this file can't be read", "글자를 읽을 수 없는 파일이에요")
+        val USE_SIDE_BUTTON get() = tr("Use the side button sheet for the screen you just saw", "Use the side button sheet for the screen you just saw")
+        val NEED_SERVICE get() = tr("Turn on the accessibility service to use the last screen", "Turn on the accessibility service to use the last screen")
+        val UNSUPPORTED get() = tr("Only text or PDF files can be attached", "Only text or PDF files can be attached")
+        val UNREADABLE get() = tr("The text in this file can't be read", "The text in this file can't be read")
 
         private val TEXT_TYPES = setOf(
             "application/json", "application/xml", "application/javascript", "application/x-yaml",

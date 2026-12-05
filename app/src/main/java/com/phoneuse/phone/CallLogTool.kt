@@ -74,7 +74,7 @@ class CallLogTool(private val source: CallLogSource, private val now: () -> Zone
     }
 
     companion object {
-        val LABEL get() = tr("Call history", "통화 기록")
+        val LABEL get() = tr("Call history", "Call history")
         val PERMISSIONS = listOf("android.permission.READ_CALL_LOG")
         const val DEFAULT_LIMIT = 10
         const val MAX_LIMIT = 30

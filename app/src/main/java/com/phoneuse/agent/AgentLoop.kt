@@ -176,11 +176,11 @@ class AgentLoop(
         } catch (e: CancellationException) {
             throw e
         } catch (e: ServiceUnavailableException) {
-            AgentEvent.Failed(tr("Accessibility service was turned off", "접근성 서비스가 꺼졌어요"))
+            AgentEvent.Failed(tr("Accessibility service was turned off", "Accessibility service was turned off"))
         } catch (e: Fail) {
             AgentEvent.Failed(e.message, e.code)
         } catch (e: Exception) {
-            AgentEvent.Failed(tr("Error: ${e.message}", "오류: ${e.message}"))
+            AgentEvent.Failed(tr("Error: ${e.message}", "Error: ${e.message}"))
         } finally {
             steering.close()
         }
@@ -229,7 +229,7 @@ class AgentLoop(
             emit(AgentEvent.DeviceUse)
             deviceUsed = true
             val observed = executor.observe()
-            current = observed.screen ?: throw Fail(tr("Error: couldn't read the screen", "오류: 화면을 읽지 못했어요"))
+            current = observed.screen ?: throw Fail(tr("Error: couldn't read the screen", "Error: couldn't read the screen"))
             journal.revisit(0, "start", observed.screen)
             addOutput(InputItem.UserText(observed.output), observed.screen)
             observed.screenshot?.let { addImage(input, it) }
@@ -293,7 +293,7 @@ class AgentLoop(
         var overflowRetried = false
         while (true) {
             addSteering(input)
-            if (step >= maxSteps) throw Fail(tr("Step limit exceeded", "단계 한도 초과"))
+            if (step >= maxSteps) throw Fail(tr("Step limit exceeded", "Step limit exceeded"))
             step++
             emit(AgentEvent.Thinking)
             trimToBudget()
@@ -353,7 +353,7 @@ class AgentLoop(
             if (turn.calls.isEmpty()) {
                 reportTimings()
                 // An empty reply is a fault (a response we failed to read), never a silent success.
-                val text = turn.text ?: throw Fail(tr("Error: the model's reply was empty. Please try again", "오류: 모델 답이 비어 있어요. 다시 시도해 주세요"))
+                val text = turn.text ?: throw Fail(tr("Error: the model's reply was empty. Please try again", "Error: the model's reply was empty. Please try again"))
                 // The user wrote while this answer was being written: it goes on with the new instruction.
                 if (!steering.closeIfEmpty()) {
                     input += turn.reasoning
@@ -484,7 +484,7 @@ class AgentLoop(
         val doneWhen = (args["done_when"] as? JsonPrimitive)?.content
         val steps = ((args["max_steps"] as? JsonPrimitive)?.content?.toIntOrNull() ?: Helper.DEFAULT_STEPS)
             .coerceIn(1, Helper.MAX_STEPS)
-        emit(AgentEvent.Acting(tr("Quick helper: ${task.take(60)}", "빠른 도우미: ${task.take(60)}")))
+        emit(AgentEvent.Acting(tr("Quick helper: ${task.take(60)}", "Quick helper: ${task.take(60)}")))
         return helper.run(
             task, doneWhen, steps,
             onAction = { c, screen -> emit(AgentEvent.Acting("⚡ " + describe(c, screen))) },
@@ -623,7 +623,7 @@ class AgentLoop(
     } catch (e: ModelException) {
         val status = e.status
         when {
-            status == 401 || status == 403 -> throw Fail(e.message ?: tr("Authentication failed", "인증에 실패했어요"))
+            status == 401 || status == 403 -> throw Fail(e.message ?: tr("Authentication failed", "Authentication failed"))
             ModelRetry.contextOverflow(e) -> throw Overflow(e)
             else -> throw Fail(ModelRetry.message(e), e.code)
         }

@@ -248,4 +248,4 @@ private fun dialogIntent(language: String): Intent = Intent(RecognizerIntent.ACT
     .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
     .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
     .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
-    .putExtra(RecognizerIntent.EXTRA_PROMPT, tr("Speak now", "말해 주세요"))
+    .putExtra(RecognizerIntent.EXTRA_PROMPT, tr("Speak now", "Speak now"))

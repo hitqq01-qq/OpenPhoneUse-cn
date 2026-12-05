@@ -116,7 +116,7 @@ fun rememberCardActionRunner(onPrompt: (String) -> Unit): (CardAction) -> Unit {
         val canAskAgain = activity != null && asked.permissions.any { activity.shouldShowRequestPermissionRationale(it) }
         when (PermissionFlow.after(result, canAskAgain)) {
             PermissionFlow.Outcome.GRANTED -> prompt(CardActions.permissionGranted(asked.label).text)
-            PermissionFlow.Outcome.DENIED -> Toast.makeText(context, tr("${asked.label} permission wasn't allowed", "${asked.label} 권한을 허용하지 않았어요"), Toast.LENGTH_SHORT).show()
+            PermissionFlow.Outcome.DENIED -> Toast.makeText(context, tr("${asked.label} permission wasn't allowed", "${asked.label} permission wasn't allowed"), Toast.LENGTH_SHORT).show()
             PermissionFlow.Outcome.OPEN_SETTINGS -> openPermissionSettings(context, asked)
         }
     }
@@ -128,14 +128,14 @@ fun rememberCardActionRunner(onPrompt: (String) -> Unit): (CardAction) -> Unit {
         if (PhoneUseNotificationListener.enabled(context)) {
             prompt(CardActions.permissionGranted(label).text)
         } else {
-            Toast.makeText(context, tr("$label permission wasn't turned on", "$label 권한을 켜지 않았어요"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, tr("$label permission wasn't turned on", "$label permission wasn't turned on"), Toast.LENGTH_SHORT).show()
         }
     }
     return remember(context, launcher, settingsLauncher) {
         { action ->
             runCardAction(context, action, onRequestPermission = { request ->
                 if (PermissionFlow.settingsPage(request) == PermissionFlow.SettingsPage.NOTIFICATION_LISTENER) {
-                    Toast.makeText(context, tr("Turn on OpenPhoneUse in the list", "목록에서 OpenPhoneUse를 켜 주세요"), Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, tr("Turn on OpenPhoneUse in the list", "Turn on OpenPhoneUse in the list"), Toast.LENGTH_LONG).show()
                     try {
                         pendingAccess = request.label
                         settingsLauncher.launch(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
@@ -156,7 +156,7 @@ fun rememberCardActionRunner(onPrompt: (String) -> Unit): (CardAction) -> Unit {
 
 /** When Android will not show the dialog: the notification or app-details settings page. */
 private fun openPermissionSettings(context: Context, request: CardAction.RequestPermission) {
-    Toast.makeText(context, tr("Allow ${request.label} permission in Settings", "설정에서 ${request.label} 권한을 허용해 주세요"), Toast.LENGTH_LONG).show()
+    Toast.makeText(context, tr("Allow ${request.label} permission in Settings", "Allow ${request.label} permission in Settings"), Toast.LENGTH_LONG).show()
     val settings = when (PermissionFlow.settingsPage(request)) {
         PermissionFlow.SettingsPage.NOTIFICATIONS ->
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
@@ -216,7 +216,7 @@ private fun sharePhotos(context: Context, uris: List<String>) {
     send.type = "image/*"
     send.clipData = ClipData.newRawUri(null, photos[0]).also { clip -> photos.drop(1).forEach { clip.addItem(ClipData.Item(it)) } }
     send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    start(context, Intent.createChooser(send, tr("Send photos", "사진 보내기")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+    start(context, Intent.createChooser(send, tr("Send photos", "Send photos")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
 }
 
 private fun tryStart(context: Context, intent: Intent): Boolean = try {
@@ -229,7 +229,7 @@ private fun tryStart(context: Context, intent: Intent): Boolean = try {
 }
 
 private fun start(context: Context, intent: Intent) {
-    if (!tryStart(context, intent)) Toast.makeText(context, tr("No app can open this", "열 수 있는 앱이 없어요"), Toast.LENGTH_SHORT).show()
+    if (!tryStart(context, intent)) Toast.makeText(context, tr("No app can open this", "No app can open this"), Toast.LENGTH_SHORT).show()
 }
 
 internal val CardShape = RoundedCornerShape(18.dp)
@@ -307,6 +307,6 @@ internal fun Pill(text: String, on: Boolean, onClick: () -> Unit, height: Dp = 3
 /** "280m · 4분" */
 internal fun distanceText(meters: Double?, walkMin: Int?): String? {
     val d = meters?.let { if (it < 1000) "${it.toInt()}m" else "%.1fkm".format(it / 1000) }
-    val w = walkMin?.let { tr("$it min", "${it}분") }
+    val w = walkMin?.let { tr("$it min", "$it min") }
     return listOfNotNull(d, w).joinToString(" · ").ifEmpty { null }
 }

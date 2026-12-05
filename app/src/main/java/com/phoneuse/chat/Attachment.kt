@@ -37,8 +37,8 @@ data class Attachment(
         /** A new conversation's title: the text, or what was attached when the message is only that. */
         fun title(text: String, attachments: List<Attachment>, maxChars: Int = 30): String = when {
             text.isNotBlank() || attachments.isEmpty() -> text.take(maxChars)
-            attachments.all { it.kind == AttachmentKind.IMAGE && it.name == null } -> tr("Photo", "사진")
-            else -> (attachments.firstNotNullOfOrNull { it.name } ?: tr("File", "파일")).take(maxChars)
+            attachments.all { it.kind == AttachmentKind.IMAGE && it.name == null } -> tr("Photo", "Photo")
+            else -> (attachments.firstNotNullOfOrNull { it.name } ?: tr("File", "File")).take(maxChars)
         }
     }
 }

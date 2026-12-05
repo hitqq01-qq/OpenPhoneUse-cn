@@ -133,10 +133,10 @@ class AlarmTool(
         private val WEEKEND = listOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY)
 
         /** Starts the card summary of an alarm (see confirmCopy): the time, then the repeat days and the label, one line each. */
-        val ALARM_PREFIX get() = "" + tr("Set alarm: ", "알람 설정: ")
+        val ALARM_PREFIX get() = "" + tr("Set alarm: ", "Set alarm: ")
 
         /** Starts the card summary of a timer: the length, then the label on its own line. */
-        val TIMER_PREFIX get() = "" + tr("Start timer: ", "타이머 시작: ")
+        val TIMER_PREFIX get() = "" + tr("Start timer: ", "Start timer: ")
 
         fun alarmSummary(time: String, days: List<DayOfWeek>, label: String) =
             "$ALARM_PREFIX$time\n${if (days.isEmpty()) "" else tr(daysText(days, korean = false), daysText(days, korean = true))}\n$label"

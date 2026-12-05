@@ -108,7 +108,7 @@ private fun Editor(initial: List<QuickTile>, custom: Boolean, onSave: (List<Quic
     val c = pu
     val tiles = remember { mutableStateListOf<QuickTile>().apply { addAll(initial) } }
     Column(Modifier.fillMaxSize().background(c.bg).safeDrawingPadding().imePadding().padding(16.dp)) {
-        Text(tr("Quick actions", "빠른 실행"), color = c.text, fontSize = 20.sp, fontWeight = FontWeight.Medium)
+        Text(tr("Quick actions", "Quick actions"), color = c.text, fontSize = 20.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(4.dp))
         Text(
             tr(
@@ -135,16 +135,16 @@ private fun Editor(initial: List<QuickTile>, custom: Boolean, onSave: (List<Quic
                     ) {
                         Icon(PuIcons.Plus, null, tint = c.text, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text(tr("Add a tile", "타일 추가"), color = c.text, fontSize = 14.sp)
+                        Text(tr("Add a tile", "Add a tile"), color = c.text, fontSize = 14.sp)
                     }
                 }
             }
         }
         Spacer(Modifier.height(12.dp))
         Row {
-            PuButton(tr("Reset", "기본값"), onReset, Modifier.weight(1f), kind = ButtonKind.OUTLINE, enabled = custom || tiles != QuickTiles.defaults())
+            PuButton(tr("Reset", "Reset"), onReset, Modifier.weight(1f), kind = ButtonKind.OUTLINE, enabled = custom || tiles != QuickTiles.defaults())
             Spacer(Modifier.width(10.dp))
-            PuButton(tr("Save", "저장"), { onSave(tiles.toList()) }, Modifier.weight(1f), enabled = QuickTiles.clean(tiles).isNotEmpty())
+            PuButton(tr("Save", "Save"), { onSave(tiles.toList()) }, Modifier.weight(1f), enabled = QuickTiles.clean(tiles).isNotEmpty())
         }
     }
 }
@@ -154,11 +154,11 @@ private fun TileEditor(tile: QuickTile, onChange: (QuickTile) -> Unit, onRemove:
     val c = pu
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.surface).border(1.dp, c.line, RoundedCornerShape(16.dp)).padding(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Field(tile.label, tr("Label", "이름"), QuickTiles.LABEL_CHARS, Modifier.weight(1f), bold = true) { onChange(tile.copy(label = it)) }
-            IconBtn(PuIcons.Trash, tr("Remove", "삭제"), onRemove, tint = c.textSub)
+            Field(tile.label, tr("Label", "Label"), QuickTiles.LABEL_CHARS, Modifier.weight(1f), bold = true) { onChange(tile.copy(label = it)) }
+            IconBtn(PuIcons.Trash, tr("Remove", "Remove"), onRemove, tint = c.textSub)
         }
         Spacer(Modifier.height(6.dp))
-        Field(tile.prompt, tr("What to do, e.g. Turn on Do Not Disturb", "할 일, 예: 방해 금지 모드 켜줘"), QuickTiles.PROMPT_CHARS, Modifier.fillMaxWidth()) {
+        Field(tile.prompt, tr("What to do, e.g. Turn on Do Not Disturb", "What to do, e.g. Turn on Do Not Disturb"), QuickTiles.PROMPT_CHARS, Modifier.fillMaxWidth()) {
             onChange(tile.copy(prompt = it))
         }
         Spacer(Modifier.height(8.dp))

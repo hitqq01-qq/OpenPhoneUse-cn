@@ -319,7 +319,7 @@ private fun AppRoot(
                 // A password, card or ID number: say why it was not kept.
                 Toast.makeText(context, e.message, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
-                Toast.makeText(context, tr("Couldn't change the memory", "기억을 바꾸지 못했어요"), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, tr("Couldn't change the memory", "Couldn't change the memory"), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -421,7 +421,7 @@ private fun AppRoot(
         }
     }
     val connectorsSummary = (listOfNotNull("Google".takeIf { connectorGoogle?.connected == true }) + connectorServers.filter { it.enabled }.map { it.name })
-        .takeIf { it.isNotEmpty() }?.joinToString(" · ", postfix = tr(" connected", " 연결됨")).orEmpty()
+        .takeIf { it.isNotEmpty() }?.joinToString(" · ", postfix = tr(" connected", " connected")).orEmpty()
 
     val model by settings.model.collectAsState(SettingsStore.DEFAULT_MODEL)
     val modelAuto by settings.modelAuto.collectAsState(true)
@@ -464,7 +464,7 @@ private fun AppRoot(
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            shown.copy(listError = tr("Couldn't load the model list: ", "모델 목록을 불러오지 못했어요: ") + (e.message ?: e.javaClass.simpleName).take(120))
+            shown.copy(listError = tr("Couldn't load the model list: ", "Couldn't load the model list: ") + (e.message ?: e.javaClass.simpleName).take(120))
         }
     }
     val webSearch by settings.webSearch.collectAsState(true)
@@ -498,7 +498,7 @@ private fun AppRoot(
     val posture = rememberPosture()
     val multiWindow = rememberMultiWindow()
     val onResultAction = rememberCardActionRunner { text ->
-        if (!vm.sendCardPrompt(text)) Toast.makeText(context, tr("You can do that when the current task finishes", "지금 작업이 끝나면 할 수 있어요"), Toast.LENGTH_SHORT).show()
+        if (!vm.sendCardPrompt(text)) Toast.makeText(context, tr("You can do that when the current task finishes", "You can do that when the current task finishes"), Toast.LENGTH_SHORT).show()
     }
 
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -559,7 +559,7 @@ private fun AppRoot(
         }
         if (!started) {
             if (p.typed) ConversationDrafts.state(vm.current.value).value = TextFieldValue(p.text)
-            Toast.makeText(context, tr("You can do that when the current task finishes", "지금 작업이 끝나면 할 수 있어요"), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, tr("You can do that when the current task finishes", "You can do that when the current task finishes"), Toast.LENGTH_SHORT).show()
         }
     }
     // The picker and import scope survive even when a fold layout temporarily has no chat pane.
@@ -699,11 +699,11 @@ private fun AppRoot(
                     onBack = { screen = Screen.CHAT },
                     // The sentence goes to a new chat, where make_routine shows the preview card to save.
                     onMakeFromSentence = { text ->
-                        val started = vm.startTyped(tr("Make a routine: $text", "루틴 만들어줘: $text"))
+                        val started = vm.startTyped(tr("Make a routine: $text", "Make a routine: $text"))
                         if (started) {
                             screen = Screen.CHAT
                         } else {
-                            Toast.makeText(context, tr("You can do that when the current task finishes", "지금 작업이 끝나면 할 수 있어요"), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, tr("You can do that when the current task finishes", "You can do that when the current task finishes"), Toast.LENGTH_SHORT).show()
                         }
                         started
                     },
@@ -811,7 +811,7 @@ private fun AppRoot(
                         runningHere = runningHere,
                         liveSteps = liveSteps,
                         onVoice = { spoken ->
-                            if (!vm.send(spoken)) Toast.makeText(context, tr("You can speak when the task in the other chat finishes", "다른 대화의 작업이 끝나면 말할 수 있어요"), Toast.LENGTH_SHORT).show()
+                            if (!vm.send(spoken)) Toast.makeText(context, tr("You can speak when the task in the other chat finishes", "You can speak when the task in the other chat finishes"), Toast.LENGTH_SHORT).show()
                         },
                         onStop = { vm.stop() },
                         modifier = Modifier.fillMaxSize().windowInsetsPadding(topInsets),

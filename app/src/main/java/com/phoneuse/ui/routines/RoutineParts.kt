@@ -159,7 +159,7 @@ internal fun Steps(steps: List<RoutineStep>) {
                     Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = pu.text)
                 }
                 Text(s.text, Modifier.padding(start = 10.dp).weight(1f), fontSize = 14.sp, color = pu.text)
-                if (s.device) Text(tr("Phone action", "폰 조작"), fontSize = 12.sp, color = pu.textSub)
+                if (s.device) Text(tr("Phone action", "Phone action"), fontSize = 12.sp, color = pu.textSub)
             }
         }
     }
